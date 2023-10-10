@@ -1,0 +1,50 @@
+POST http://127.0.0.1:8080/properties/add/3
+Content-Type: application/json
+
+{
+  "superficie": "50",
+  "type_superficie": "mq",
+  "prezzo": "50000",
+  "disponibilita": "OCCUPATO",
+  "classe_energetica": "A"
+}
+
+###
+
+GET http://127.0.0.1:8080/properties/count
+###
+
+GET http://127.0.0.1:8080/properties/get?page=0&size=15
+###
+
+GET http://127.0.0.1:8080/properties/countDeleted
+###
+
+
+GET http://127.0.0.1:8080/properties/getDeleted?page=0&size=15
+###
+
+GET http://127.0.0.1:8080/properties/3/one
+###
+
+PUT http://127.0.0.1:8080/properties/update/1
+Content-Type: application/json
+
+{
+  "superficie": "150",
+  "type_superficie": "mq",
+  "prezzo": "50000",
+  "disponibilita": "OCCUPATO",
+  "classe_energetica": "A"
+}
+
+
+###
+
+DELETE http://127.0.0.1:8080/properties/3/delete
+
+###
+
+DELETE http://127.0.0.1:8080/properties/deleteAll
+
+###

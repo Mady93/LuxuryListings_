@@ -1,0 +1,60 @@
+footer {
+    color: #ffffff !important;
+    box-shadow: 0px 0px 10px 8px #00ffff;
+}
+
+a {
+   // color: rgb(232, 239, 160) !important;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 17px;
+
+}
+
+
+  
+  
+
+  
+
+
+
+
+
+
+
+
+
+  @keyframes liquid {
+    0% {
+      transform: skewX(20deg) scale(1.1);
+    }
+    50% {
+      transform: skewX(-20deg) scale(0.9);
+    }
+    100% {
+      transform: skewX(20deg) scale(1.1);
+    }
+  }
+  
+  .liquid-text {
+    font-family: 'Arial', sans-serif;
+    color: rgb(233, 241, 137);  /* Colore del testo */
+    background: linear-gradient(90deg, rgb(130, 135, 70), #ffffff);  /* Colore di sfondo, puoi personalizzarlo */
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: liquid 2s infinite;
+  }
+
+
+
+
+
+
+
+
+
+
+ 
+  
+  

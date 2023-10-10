@@ -1,0 +1,25 @@
+GET http://127.0.0.1:8080/images/count
+
+###
+
+GET http://127.0.0.1:8080/images/get?page=0&size=10
+
+###
+GET http://127.0.0.1:8080/images/countDeleted
+
+###
+
+GET http://127.0.0.1:8080/images/getDeleted?page=0&size=10
+
+###
+
+GET http://127.0.0.1:8080/images/5/one
+###
+
+DELETE http://127.0.0.1:8080/images/1/delete
+
+###
+
+DELETE http://127.0.0.1:8080/images/deleteAll
+
+

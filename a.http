@@ -1,0 +1,13 @@
+GET http://127.0.0.1:8080/annuncio/all
+
+###
+
+GET http://127.0.0.1:8080/immobile/all
+
+###
+
+
+GET http://127.0.0.1:8080/immagine/all
+
+
+

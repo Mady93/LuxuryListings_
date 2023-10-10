@@ -1,0 +1,42 @@
+  
+POST http://127.0.0.1:8080/categories/add
+Content-Type: application/json
+
+{
+    "type": "Appartamenptfo",
+    "codice": "APu"
+  }
+
+###
+GET http://127.0.0.1:8080/categories/count
+###
+
+GET http://127.0.0.1:8080/categories/get?page=0&size=15
+###
+GET http://127.0.0.1:8080/categories/countDeleted
+###
+
+
+GET http://127.0.0.1:8080/categories/getDeleted?page=0&size=15
+###
+
+GET http://127.0.0.1:8080/categories/15/one
+###
+
+PUT http://127.0.0.1:8080/categories/update/15
+Content-Type: application/json
+  
+{
+    "type": "Appartamerdhdfyhfsnto",
+    "codice": "òPP"
+  }
+
+###
+
+DELETE http://127.0.0.1:8080/categories/15/delete
+
+###
+
+DELETE http://127.0.0.1:8080/categories/deleteAll
+
+###

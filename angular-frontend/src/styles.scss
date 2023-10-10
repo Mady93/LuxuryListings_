@@ -1,0 +1,130 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$angular-frontend-primary: mat.define-palette(mat.$indigo-palette);
+$angular-frontend-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$angular-frontend-warn: mat.define-palette(mat.$red-palette);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$angular-frontend-theme: mat.define-light-theme((
+  color: (
+    primary: $angular-frontend-primary,
+    accent: $angular-frontend-accent,
+    warn: $angular-frontend-warn,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-component-themes($angular-frontend-theme);
+
+@import url('https://fonts.googleapis.com/css2?family=Jacques+Francois&display=swap');
+
+
+
+html,
+body {
+  height: 100%;
+}
+
+
+
+
+body {
+  /*font-family: 'Montserrat', sans-serif;*/
+  margin: 0;
+  /*background-color: #93f8f8 !important;*/
+  color: black !important;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  overflow: hidden;
+}
+
+app-root
+{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@keyframes moveAnimation {
+  0% {
+    transform: translateX(40%);
+  }
+  50% {
+    transform: translateX(30%); /* O la distanza che desideri */
+  }
+  100% {
+    transform: translateX(40%);
+  }
+}
+
+
+app-nav > div
+{
+  position: absolute;
+  background: #245757;
+  color: white;
+  display: inline-block;
+  top: 50%;
+  right: 0px;
+  padding: 5px;
+  border-radius: 10px 0px 0px 10px;
+  animation: moveAnimation 3s ease-in-out infinite;
+}
+
+app-nav > div:hover
+{
+  //background: yellow;
+  animation: none;
+  transform: translateX(0%);
+}
+
+.content {
+  flex: 1 0 auto;
+}
+.footer {
+  flex-shrink: 0;
+}
+
+footer {
+  width: 100%;
+  background-color: #245757;
+}
+
+
+@media (max-width: 550px) {
+  footer {
+    position: relative;
+    margin-top: 23px;
+  }
+}
+
+svg.svg-inline--fa.fa-plate-wheat {
+  color: rgb(232, 239, 160) !important;
+}
+
+svg.svg-inline--fa.fa-plate-wheat:hover {
+  color: rgb(232, 239, 160)important;
+}
+
+.bg-dark {
+  --bs-bg-opacity: unset !important;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

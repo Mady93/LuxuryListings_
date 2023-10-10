@@ -1,0 +1,27 @@
+
+GET http://127.0.0.1:8080/advertisements/count
+
+###
+
+GET http://127.0.0.1:8080/advertisements/get?page=0&size=15
+
+###
+
+GET http://127.0.0.1:8080/advertisements/countDeleted
+
+###
+
+
+GET http://127.0.0.1:8080/advertisements/getDeleted?page=0&size=15
+
+###
+
+GET http://127.0.0.1:8080/advertisements/2/one
+
+###
+
+DELETE http://127.0.0.1:8080/advertisements/2/delete
+
+###
+
+DELETE http://127.0.0.1:8080/advertisements/deleteAll

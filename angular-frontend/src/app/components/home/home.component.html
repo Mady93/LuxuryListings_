@@ -1,0 +1,65 @@
+<div class="one">
+
+  <img class="img1" alt="Angular Logo" src="../../../assets/img/ll.png">
+  
+</div>
+
+<div style="text-align: center;">
+
+<div class="container2">
+
+    <button (click)="compra()" class="btn btn-outline-custom">COMPRA</button> 
+  
+    <button (click)="affitta()" class="btn btn-outline-custom b1">AFFITTA</button>
+ 
+    <button (click)="vendi()" class="btn btn-outline-custom b1">VENDI</button>
+
+    <button (click)="valuta()"class="btn btn-outline-custom b1">VALUTA</button>
+
+    <button (click)="aste()" class="btn btn-outline-custom b1">ASTE</button>
+
+    <button (click)="agenzie()" class="btn btn-outline-custom b1">AGENZIE</button>
+
+</div>
+</div>
+
+
+<!--  
+<div class="container">
+  <div class="navbar-buttons">
+    <div class="dv1">
+      <mat-form-field class="custom-select">
+        <mat-label>Select a category</mat-label>
+        <mat-select panelClass="dropdown">
+          <mat-option class="default-option"></mat-option>
+          <mat-option *ngFor="let cat of categories" value="cat.type">{{cat.type}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  
+    <div class="vertical-divider"></div>
+
+    <div class="dv2">
+      <mat-form-field class="custom-search">
+        <input matInput placeholder="Search" class="search-input">
+      </mat-form-field>
+    </div>
+  </div>
+</div>
+-->
+<div class="contenuto">
+
+  <div class="dvs1" style="width: 50%; height: 40px;">
+    <select class="form-select form-select-sm" aria-label=".form-select-sm example">
+      <option *ngFor="let cat of categories" value="cat.type">{{cat.type}}</option>
+    </select>
+  </div>
+
+  <div class="vertical-divider"></div>
+
+  <div class="dvs2" style="width: 100%; height: 40px;">
+      <input type="search" placeholder="Inserisci provincia, regione o citta" style=" outline: none;">
+      <button class="btn bt text-right" (click)="cerca()">Search </button>
+  </div>
+
+</div>

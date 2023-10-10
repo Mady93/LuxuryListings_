@@ -1,0 +1,68 @@
+###
+POST  http://127.0.0.1:8080/users/register
+Content-Type: application/json
+
+{
+    "name": "example user",
+    "type": "",
+    "email": "yapi@example.com",
+    "password": "example_password",
+    "token": ""
+  }
+
+###
+  
+POST http://127.0.0.1:8080/users/add
+Content-Type: application/json
+
+{
+    "name": "example user",
+    "type":"User",
+    "email": "o5j@example.com",
+    "password": "example_password"
+  }
+
+###
+GET http://127.0.0.1:8080/users/count
+###
+
+GET http://127.0.0.1:8080/users/get?page=0&size=10
+###
+GET http://127.0.0.1:8080/users/countDeleted
+###
+
+GET http://127.0.0.1:8080/users/getDeleted?page=0&size=10
+###
+
+
+//POST http://127.0.0.1:8080/users/setRole/10
+//Content-Type: application/json
+
+//{
+  //  "type":"Admin"
+  //}
+
+###
+
+GET http://127.0.0.1:8080/users/5/one
+###
+
+PUT http://127.0.0.1:8080/users/update/5
+Content-Type: application/json
+  
+{
+    "name": "example user",
+    "type":"User",
+    "email": "pippo12_2023@libero.it",
+    "password": "example_password"
+  }
+
+###
+
+DELETE http://127.0.0.1:8080/users/2/delete
+
+###
+
+DELETE http://127.0.0.1:8080/users/deleteAll
+
+###

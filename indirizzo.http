@@ -1,0 +1,50 @@
+ 
+POST http://127.0.0.1:8080/addresses/add
+Content-Type: application/json
+
+{
+    "via": "dei cricettozauri",
+    "numero_civico": "1",
+    "cap": "94532",
+    "regione": "santa pace non esiste",
+    "provincia": "managgia la porca (MLP)",
+    "citta": "groelandia"
+  }
+
+###
+GET http://127.0.0.1:8080/addresses/count
+###
+
+GET http://127.0.0.1:8080/addresses/get?page=0&size=15
+###
+GET http://127.0.0.1:8080/addresses/countDeleted
+###
+
+
+GET http://127.0.0.1:8080/addresses/getDeleted?page=0&size=15
+###
+
+GET http://127.0.0.1:8080/addresses/5/one
+###
+
+PUT http://127.0.0.1:8080/addresses/update/1
+Content-Type: application/json
+  
+{
+    "via": "delle bermute",
+    "numero_civico": "1",
+    "cap": "37421",
+    "regione": "santa pace non esiste",
+    "provincia": "managgia la porca (MLP)",
+    "citta": "ma quanto sei brutto"
+  }
+
+###
+
+DELETE http://127.0.0.1:8080/addresses/6/delete
+
+###
+
+DELETE http://127.0.0.1:8080/addresses/deleteAll
+
+###
