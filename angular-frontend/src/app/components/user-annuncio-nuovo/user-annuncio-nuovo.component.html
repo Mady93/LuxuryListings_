@@ -1,0 +1,105 @@
+<app-header-nuovo-annuncio></app-header-nuovo-annuncio>
+
+<div class="content">
+
+    <div class="content1">
+
+        <div class="card">
+
+
+            <div class="contentt">
+                <div class="content11">
+                    <div class="circular-progress-container">
+                        <svg class="circular-progress" viewBox="0 0 100 100">
+                            <circle class="background-circle" cx="50" cy="50" r="30"></circle>
+                            <circle class="progress-circle" cx="50" cy="50" r="30"
+                                [style.stroke-dasharray]="circumference" [style.stroke-dashoffset]="circleDashoffset">
+                            </circle>
+                            <image x="15" y="15" width="70" height="70"
+                                href="https://www.apmimmobiliare.it/wp-content/uploads/2023/05/valutazione.png" />
+                        </svg>
+                    </div>
+                </div>
+
+
+                <div class="content22">
+                    <div style="margin-top: 20px;">
+                        <p style=" margin-right: 10%; color: rgb(113, 110, 110);"><span
+                                style="font-weight: bold; color: #245757;">{{progressValue}}% </span>Completato</p>
+                        <h1 style="color: rgb(113, 110, 110);">Nuovo annuncio</h1>
+                    </div>
+
+                </div>
+            </div>
+            <hr>
+
+
+            <div class="card-body" style="text-align: left;">
+                <p style="color: rgb(113, 110, 110); font-size: 17px; ">Tipologia</p>
+                <p style="color: #245757; font-size: 17px;" class="card-text">Inserisci i dati obbligatori</p>
+                <button style="width: 100%;" mat-raised-button [routerLink]="['/*']" color="accent">VAI AI TUOI
+                    ANNUNCI</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="content2">
+
+
+
+        <div class="sp">
+
+
+            <h1 style="font-size: 27px; font-weight: bold;">Nuovo Annuncio</h1>
+            <h3 style="font-weight: bold;">Seleziona la categoria del tuo annuncio</h3>
+
+            <form novalidate [formGroup]="form">
+                <mat-radio-group formControlName="selectedCategory">
+                    <div *ngFor="let cat of categories">
+                        <mat-radio-button [value]="cat.type">{{ cat.type }}</mat-radio-button>
+                    </div>
+                </mat-radio-group>
+
+                <!--{{ form.get('selectedCategory').valid }}-->
+            </form>
+
+
+
+
+
+        </div>
+
+
+        <div class="content3" [hidden]="!form.get('selectedCategory').valid">
+            <p style="font-size: 17px; font-weight: 600; margin-top: 20px">Scegli tra vendita e affitto</p>
+
+            <!--
+                <mat-radio-button style="color: #ff4081;">Affitto</mat-radio-button>
+                <mat-radio-button style="color: #ff4081;">Vendita</mat-radio-button>
+
+            -->
+            <form novalidate [formGroup]="form2">
+                <mat-radio-group formControlName="selectedType">
+
+                    <mat-radio-button style="color: #ff4081;" value="AFFITTO">Affitto</mat-radio-button>
+                    <mat-radio-button style="color: #ff4081;" value="VENDITA">Vendita</mat-radio-button>
+                   
+                </mat-radio-group>
+
+                <!-- {{form2.get('selectedType').valid }}-->
+            </form>
+
+
+            <button [hidden]="!form2.get('selectedType').valid" style="width: 100%;" (click)="prosegui()"
+                mat-raised-button [routerLink]="['/*']" color="accent">PROSEGUI</button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>

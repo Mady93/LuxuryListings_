@@ -27,7 +27,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.javainuse.details.ApiResponse;
 import com.javainuse.entities.Categoria;
-import com.javainuse.exceptions.ConstraintTypeAndCodeAlreadyExists;
 import com.javainuse.exceptions.ResourceNotFoundException;
 import com.javainuse.repositories.CategoriaRepository;
 import com.javainuse.services.ServiceCategoria;
@@ -112,19 +111,15 @@ public class CategoriaController {
      @Transactional
      @PostMapping(path = "/add", consumes = "application/json")
      public ResponseEntity<Object> postCategoryAdmin(@RequestBody @Valid Categoria categoria)
-             throws MethodArgumentNotValidException, IllegalArgumentException, ConstraintTypeAndCodeAlreadyExists {
-         try {
+             throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
                   
              categoria.setActive(true);
              categoriaRepository.save(categoria);
              String message = "Category created successfully";
              return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
      
-         } catch (DataIntegrityViolationException ex) {
-             // Lancia un'eccezione personalizzata con il messaggio dell'eccezione originale
-             throw new ConstraintTypeAndCodeAlreadyExists(ex.getMessage());
-         }
-     }
+         } 
+     
 
 	@Transactional(readOnly = true)
 	@GetMapping(path = "/{id:\\d+}/one")

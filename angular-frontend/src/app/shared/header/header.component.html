@@ -21,12 +21,6 @@
   <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
     
     <ul class="navbar-nav flex-column flex-sm-row">
-      <!--
-         <li class="nav-item active">
-        <a class="nav-link" routerLink="home"><fa-icon [icon]="iconaHome"></fa-icon>Home</a>
-      </li>
-
-      -->
 
      
       <li class="nav-item active">
@@ -49,15 +43,7 @@
         <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Mutui</a>
       </li>
 
-      <!--
-        <li class="nav-item sposta">
-        <button (click)="pubblica()" class="btn btn-outline-success">PUBBLICA ANNUNCI</button> 
-      </li>
-
-      <li class="nav-item sposta">
-        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Accedi</a>
-      </li>
-      -->
+      
 
 
 
@@ -79,11 +65,11 @@
   <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
     <ul class="navbar-nav flex-column flex-sm-row">
       <li class="nav-item sposta">
-        <button  routerLink="/handleAd" class="btn btn-outline-success">PUBBLICA ANNUNCI</button> 
+        <button  routerLink="/pubblica-annuncio" class="btn btn-outline-success">PUBBLICA ANNUNCI</button> 
       </li>
 
       <li class="nav-item sposta">
-        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Accedi</a>
+        <a class="nav-link" routerLink="/login"><fa-icon [icon]="iconaInsert"></fa-icon>Accedi</a>
       </li>
 
      
@@ -93,12 +79,20 @@
       <li class="nav-item sposta">
 
         <a link class="nav-link dropdown-toggle" type="button" (click)="isDropdownOpen = !isDropdownOpen">
-          <fa-icon [icon]="collapse" style="font-size: 25px;"></fa-icon>
+          <fa-icon class="forzato" [icon]="collapse" style="font-size: 25px;"></fa-icon>
         </a>
 
 
 
         <ul [ngClass]="{'dropdown-menu': true, 'show': isDropdownOpen}">
+
+          <li>
+            <div class="stile">
+              <a class="a" [routerLink]="['/login']">Accedi</a>
+              <div class="vertical-divider"></div> <!-- Aggiunto il div per la divisione verticale -->
+              <a class="b" [routerLink]="['/register']">Registrati</a>
+            </div>
+          </li>
 
           <li>
             <a class="dropdown-item" [routerLink]="['/search-age']" (click)="isDropdownOpen = false">Messaggi</a>
@@ -131,7 +125,7 @@
           </li>
 
           <li>
-            <a class="dropdown-item" [routerLink]="['/search-non-active']" (click)="isDropdownOpen = false">Pubblica annuncio</a>
+            <a class="dropdown-item" [routerLink]="['/pubblica-annuncio']" (click)="isDropdownOpen = false">Pubblica annuncio</a>
           </li>
 
         </ul>

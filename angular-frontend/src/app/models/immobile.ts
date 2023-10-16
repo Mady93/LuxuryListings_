@@ -12,7 +12,7 @@ disponibilita?: string;
 classe_energetica?: string;
 residenziale?: boolean;
 num_piano?: string;
-ascensore?: string;
+ascensore?: boolean;
 tot_piani?: number;
 anno_costruzione?: number;
 num_vani?: number;

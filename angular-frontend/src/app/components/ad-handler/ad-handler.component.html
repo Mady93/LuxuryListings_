@@ -1,0 +1,160 @@
+<app-header-nuovo-annuncio></app-header-nuovo-annuncio>
+
+<div class="main">
+
+  <div class="selectors">
+
+    <div *ngFor="let sec of sectionForm" class="selector" (click)="loadForm(sec.form)">
+      <div>{{sec.selector}}</div>
+      <div *ngIf="form">
+        <label *ngFor="let field of sec.view">{{getFormControl('address', field)?.value}}&nbsp;</label>
+      </div>
+      <div class="status">
+
+        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="32" height="32" viewBox="0 0 48 48">
+          <path fill="#4caf50" d="M44,24c0,11.045-8.955,20-20,20S4,35.045,4,24S12.955,4,24,4S44,12.955,44,24z"></path>
+          <path fill="#ccff90"
+            d="M34.602,14.602L21,28.199l-5.602-5.598l-2.797,2.797L21,33.801l16.398-16.402L34.602,14.602z"></path>
+        </svg>
+
+        <!--
+        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="32" height="32" viewBox="0 0 48 48">
+          <path fill="#f44336" d="M44,24c0,11-9,20-20,20S4,35,4,24S13,4,24,4S44,13,44,24z"></path><line x1="16.9" x2="31.1" y1="16.9" y2="31.1" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="4"></line><line x1="31.1" x2="16.9" y1="16.9" y2="31.1" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="4"></line>
+        </svg>
+      -->
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+  <div class="options">
+    <form class="filter-form">
+      <ng-container *ngTemplateOutlet="filtersList; context: { section: jsonForm, level: 0 }"></ng-container>
+    </form>
+
+    <!--
+    <input type="button" value="Controlla indirizzo" (click)="checkAddress()" />
+    <button mat-raised-button color="accent"  value="Controlla indirizzo" (click)="checkAddress()">Accent</button>
+    <button type="submit" mat-raised-button color="accent" (click)="checkAddress()">Invia</button>
+    -->
+    
+
+    <div *ngIf="jsonForm && jsonForm.length">
+      <div *ngFor="let field of jsonForm">
+        <button style="width: max-width!important;" *ngIf="field.name === 'address'" type="submit" mat-raised-button color="accent" (click)="checkAddress()">PROSEGUI</button>
+      </div>
+    </div>
+    
+
+
+    <img [src]="map" class="map" />
+
+    <div *ngIf="map">
+      
+        <button type="submit" mat-raised-button color="accent" (click)="nextControl()">CONFERMA</button>
+      
+    </div>
+
+  
+
+  <ng-template #filtersList let-section="section" let-level="level" let-groupPath="groupPath">
+    <ng-container *ngFor="let item of section">
+      <ng-container *ngIf="item.group; else field">
+        <!--
+        
+            <p style="color:red" [style.marginLeft.px]="level * 20">{{ item.title }}</p>
+          -->
+
+
+
+        <div class="subSection">
+          <div style="background-color:  #ff4081; color:white;" class="title">{{ item.title }}</div>
+          <ng-container *ngTemplateOutlet="
+                filtersList;
+                context: {
+                  section: item.group,
+                  groupPath: groupPath ? [groupPath, item.name].join('.') : item.name,
+                  level: level + 1
+                }
+              "></ng-container>
+        </div>
+      </ng-container>
+      <ng-template #field>
+        <!--
+            <div class="col-md-3">
+          -->
+        <div class="control">
+          <div class="form-group">
+            <ng-container [ngSwitch]="item.type">
+
+              <mat-form-field *ngSwitchCase="'number'" appearance="fill" class="my-mat-form-field">
+                <mat-label>{{ item.title }}</mat-label>
+                <input matInput [formControl]="getFormControl(groupPath, item.name)" [placeholder]="item.title"
+                  [name]="item.name" type="number" [min]="1" [max]="100000000000000" />
+              </mat-form-field>
+
+              <mat-form-field *ngSwitchCase="'select'" appearance="fill" class="my-mat-form-field">
+                <mat-label>{{ item.title }}</mat-label>
+                <mat-select [formControl]="getFormControl(groupPath, item.name)">
+                  <mat-option *ngFor="let option of item.options" [value]="option">
+                    {{ option }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field *ngSwitchCase="'text'" appearance="fill" class="my-mat-form-field">
+                <mat-label>{{ item.title }}</mat-label>
+                {{item.readonly}}
+                <input matInput [readonly]="item?.readonly" [formControl]="getFormControl(groupPath, item.name)"
+                  [placeholder]="item.title" [name]="item.name" type="text" />
+              </mat-form-field>
+
+              <mat-form-field *ngSwitchCase="'textarea'" appearance="fill" class="my-mat-form-field">
+                <mat-label>{{ item.title }}</mat-label>
+                <textarea matInput [formControl]="getFormControl(groupPath, item.name)" [placeholder]="item.title"
+                  [name]="item.name"></textarea>
+              </mat-form-field>
+
+              <mat-form-field *ngSwitchCase="'date'" appearance="fill" class="my-mat-form-field">
+                <mat-label>{{ item.title }}</mat-label>
+                <input matInput [formControl]="getFormControl(groupPath, item.name)" [placeholder]="item.title"
+                  [name]="item.name" type="date" />
+              </mat-form-field>
+
+              <div *ngSwitchCase="'checkbox'" class="my-mat-form-field">
+                <mat-checkbox [formControl]="getFormControl(groupPath, item.name)">{{ item.title }}</mat-checkbox>
+              </div>
+
+
+              <mat-form-field *ngSwitchCase="'autocomplete'" class="">
+                <mat-label>{{item.title}}</mat-label>
+                <input type="text" placeholder="Pick one" aria-label="item.title" matInput
+                  [formControl]="getFormControl(groupPath, item.name)" [matAutocomplete]="auto">
+                <mat-autocomplete #auto="matAutocomplete">
+                  <mat-option *ngFor="let option of item.options" [value]="option">
+                    {{option}}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+
+              <!-- Aggiungi altri casi per altri tipi di campi, se necessario -->
+              <div *ngSwitchDefault>
+                Tipo campo non gestito: {{ item.type }}
+              </div>
+
+            </ng-container>
+            <mat-error *ngIf="shouldDisplayError([groupPath, item.name].join('.'))">
+              {{ getErrorMessage(groupPath, item.name) }}
+            </mat-error>
+          </div>
+        </div>
+      </ng-template>
+    </ng-container>
+  </ng-template>
+
+
+</div>

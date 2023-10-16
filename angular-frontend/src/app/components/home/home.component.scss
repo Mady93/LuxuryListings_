@@ -19,19 +19,21 @@
 
 .btn-outline-custom:hover {
   color: white; /* Cambia il colore del testo al passaggio del mouse */
-  background-color: #245757; /* Cambia il colore di sfondo al passaggio del mouse */
+  background-color: #ff4081; /* Cambia il colore di sfondo al passaggio del mouse */
 }
 
 .b1 {
   margin-left: 20px!important;
 } 
 
-.form-select {
+mat-select {
   height: 40px; 
-  font-size: 15px; 
-  background-color: #245757; 
-  color:white;
+  font-size: 17px; 
+  background-color: #ff4081; 
+  border-radius: 10px 0px 10px 0px!important;
+  text-align: center;
 }
+
 
 option {
   font-size: 15px;
@@ -140,6 +142,7 @@ option {
   flex-shrink: inherit;
   flex-wrap: wrap;
   position: relative;
+  
 }
 
 input {

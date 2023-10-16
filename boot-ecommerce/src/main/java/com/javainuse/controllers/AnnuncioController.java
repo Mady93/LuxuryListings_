@@ -8,6 +8,7 @@ import java.util.Optional;
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -33,7 +34,6 @@ import com.javainuse.entities.Annuncio;
 import com.javainuse.entities.Categoria;
 import com.javainuse.entities.Immobile;
 import com.javainuse.entities.User;
-import com.javainuse.exceptions.ConstraintTypeAndCodeAlreadyExists;
 import com.javainuse.exceptions.ImageUploadException;
 import com.javainuse.exceptions.ResourceNotFoundException;
 import com.javainuse.repositories.AnnuncioRepository;
@@ -158,7 +158,7 @@ public class AnnuncioController {
     public ResponseEntity<Object> postAdvertisementAdmin(@RequestBody @Valid Annuncio annuncio,
             @PathVariable("idUser") Long idUser,
             @PathVariable("idCategoria") Long idCategoria, @PathVariable("idImmobile") Long idImmobile)
-            throws MethodArgumentNotValidException, IllegalArgumentException, ConstraintTypeAndCodeAlreadyExists {
+            throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
 
         Optional<User> optionalU = userRepository.findById(idUser);
         Optional<Categoria> optionalC = categoriaRepository.findById(idCategoria);
@@ -291,5 +291,28 @@ public class AnnuncioController {
                     "Unable to perform the deletion. No advertisements was not found in the database");
         }
 }
+
+
+
+
+
+
+@Transactional(readOnly = true)
+    @GetMapping("/getByIndirizzo")
+    public ResponseEntity<List<Annuncio>> getAnnunciByIndirizzo(
+            @RequestParam("stringa") String stringa, @RequestParam("categoria") String categoria) {
+
+        List<Annuncio> annunci = annuncioService.getAnnunciByProvinciaRegioneCitta(stringa,categoria);
+
+        if (annunci.isEmpty()) {
+            throw new ResourceNotFoundException(
+                    "Unable to retrieve the list. No advertisements resource was found in the database with this address");
+        } else {
+            return ResponseEntity.ok().body(annunci);
+        }
+    }
+
+
+
 
 }

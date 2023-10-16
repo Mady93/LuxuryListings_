@@ -25,3 +25,7 @@ DELETE http://127.0.0.1:8080/advertisements/2/delete
 ###
 
 DELETE http://127.0.0.1:8080/advertisements/deleteAll
+
+###
+GET http://localhost:8080/advertisements/getByIndirizzo?stringa=Lazio
+

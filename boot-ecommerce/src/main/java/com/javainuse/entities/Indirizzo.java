@@ -51,7 +51,7 @@ public class Indirizzo {
 	private String numero_civico;
 	
 	@NotNull(message = "Province cannot be null")
-	@Pattern(regexp = "^[A-Za-z][A-Za-z\\s]*\\(\\w+\\)$", message = "Province format not valid")
+	@Pattern(regexp = "^[A-Z]{2}$", message = "Province format not valid")
 	@Column(name = "provincia")
 	private String provincia;
 	

@@ -1,0 +1,257 @@
+
+<app-header-nuovo-annuncio></app-header-nuovo-annuncio>
+
+
+<div class="sposta">
+
+  <div class="buttons">
+    <button class="b1" style="background-color: #d17b97;" mat-raised-button [routerLink]="['/*']" color="warn">Tutti i filtri</button>
+
+<div class="selects">
+
+  <form novalidate [formGroup]="form">
+<mat-select formControlName="selectedOption1" class="s1" [(ngModel)]="selectedOption1" placeholder="Vendita">
+  <mat-option value="VENDITA" selected>Vendita</mat-option>
+  <mat-option value="AFFITTO">Affitto</mat-option>
+  <mat-option value="ASTA">Asta</mat-option>
+</mat-select>
+</form>
+
+<form novalidate [formGroup]="form2">
+<mat-select formControlName="selectedCategory" class="s1" [(ngModel)]="selectedCategory" placeholder="{{categoriaPredefinita}}">
+  <mat-option  *ngFor="let cat of categories" [value]='cat.type'>{{cat.type}}</mat-option>
+</mat-select>
+</form>
+
+<form novalidate [formGroup]="form3">
+<mat-select formControlName="selectedOption3" class="s1" [(ngModel)]="selectedOption3" placeholder="Prezzo">
+  <mat-option value="opzione1">Opzione 1</mat-option>
+  <mat-option value="opzione2">Opzione 2</mat-option>
+  <mat-option value="opzione3">Opzione 3</mat-option>
+</mat-select>
+</form>
+
+<form novalidate [formGroup]="form4">
+<mat-select formControlName="selectedOption4" class="s1" [(ngModel)]="selectedOption4" placeholder="Superficie">
+  <mat-option value="opzione1">Opzione 1</mat-option>
+  <mat-option value="opzione2">Opzione 2</mat-option>
+  <mat-option value="opzione3">Opzione 3</mat-option>
+</mat-select>
+</form>
+
+</div> 
+
+<button class="b2" style="background-color: #ff4081;" mat-raised-button [routerLink]="['/*']" color="warn">Salva ricerca</button>
+  </div>
+  <hr>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="centro" *ngIf="annunci.length > 0">
+
+  <div class="div1" *ngFor="let ann of annunci; let index = index">
+    <h3 style="margin-left:5px; display: flex; align-items: center;">{{annunci.length}} risultati della ricerca per: {{ann.categoria.type}} in {{ (ann.type || '').toLowerCase() }} {{ann.immobile?.indirizzo?.citta}} {{ann.immobile?.indirizzo?.regione}} 
+      <span style="margin-left: 250px;">
+        <form novalidate [formGroup]="form5">
+          <mat-select formControlName="selectedOption5" class="custom-select" style="display: flex; font-size: 26px;" [(ngModel)]="selectedOption5" placeholder="Piu rilevanti">
+            <mat-option value="automatico">Automatico</mat-option>
+            <mat-option value="rilevanti">Piu rilevanti</mat-option>
+            <mat-option value="costosi">Piu costosi</mat-option>
+            <mat-option value="grandi">Piu grandi</mat-option>
+            <mat-option value="piccoli">Piu piccoli</mat-option>
+            <mat-option value="recenti">Piu recenti</mat-option>
+            <mat-option value="menocostosi">Meno costosi</mat-option>
+            <mat-option value="menograndi">Meno grandi</mat-option>
+            <mat-option value="menorecenti">Meno recenti</mat-option>
+          </mat-select>
+          </form>
+      </span>   
+    </h3>
+    
+<div class="dvv">
+  
+
+  <div class="int1" style="width: 40%;" class="carousel-container">
+
+        <carousel>
+          <slide *ngFor="let image of ann.immobile?.immagini; let i = index;">
+            <img [src]="'data:image/jpeg;base64,' + image?.picByte" alt="Immagine" style="display: block; width: 100%;">
+            <div class="carousel-caption">
+              <h4 style="color: #ff4081; font-size: 18px; font-weight: bold;">Slide {{i}}</h4>
+            </div>
+          </slide>
+        </carousel>
+      </div>
+    
+
+  <div class="int2">
+
+    
+    <p style="font-size: 20px; font-weight: bold;">{{ ann.immobile?.prezzo | currency:'EUR' }}
+    <span>
+      <img style=" margin-left:320px" *ngIf="ann.img_logo" [attr.src]="'data:image/jpeg;base64,' + ann.img_logo" alt="Immagine">
+    </span>
+    </p>
+  
+      
+
+    <p>{{ ann.categoria.type }} via {{ ann.immobile?.indirizzo?.via }} {{ ann.immobile?.indirizzo?.citta }} {{ ann.immobile?.indirizzo?.regione }}</p>
+    
+    
+
+    
+    <span class="mio-contenitore">
+
+    <span style="justify-content: center;">
+      <mat-icon md-24>aspect_ratio</mat-icon>
+      {{ann.immobile?.superficie}} {{ann.immobile?.type_superficie}}
+      <p>superficie</p>
+    </span>
+
+    <span class="vertical-divider"></span>
+   
+    <span style="justify-content: center;">
+      <mat-icon>bathroom</mat-icon>
+      {{ann.immobile?.num_bagni}}
+      <p>bagni</p>
+    </span>
+
+    <span class="vertical-divider"></span>
+   
+    <span style="justify-content: center;">
+      <mat-icon md-24>arrow_upward</mat-icon>
+      {{ann.immobile?.num_piano}}
+      <p>piano</p>
+    </span>
+
+  </span>
+
+    <h3 *ngIf="ann.titolo">Titolo: {{ ann.titolo }}</h3>
+    <p *ngIf="ann.descrizione">Descrizione: {{ ann.descrizione }}</p>
+    <p *ngIf="ann.stato">Stato: {{ ann.stato }}</p>
+    <p *ngIf="ann.inserizione">Inserizione: {{ ann.inserizione }}</p>
+    <p *ngIf="ann.type">Tipo: {{ ann.type }}</p>
+    <p *ngIf="ann.rinnovo">Rinnovo: {{ ann.rinnovo }}</p>
+    <p *ngIf="ann.agenzia">Agenzia: {{ ann.agenzia }}</p>
+    <p *ngIf="ann.nome_agenzia">Nome agenzia: {{ ann.nome_agenzia }}</p>
+    <p *ngIf="ann.percentuale_agenzia">Percentuale agenzia: {{ ann.percentuale_agenzia }}</p>
+    <p *ngIf="ann.url_agenzia">URL agenzia: {{ ann.url_agenzia }}</p>
+    <p *ngIf="ann.nome_contatto">Nome contatto: {{ ann.nome_contatto }}</p>
+    <p *ngIf="ann.numero_telefono">Numero: {{ ann.numero_telefono }}</p>
+    <p *ngIf="ann.email_contatto">Email: {{ ann.email_contatto }}</p>
+    <img *ngIf="ann.img_logo" [attr.src]="'data:image/jpeg;base64,' + ann.img_logo" alt="Immagine">
+    
+     
+
+
+
+    <div style="color:red">
+      <p>Superficie immobile: {{ ann.immobile?.superficie }}</p>
+
+    </div>
+
+    
+
+    <div style="color:rgb(17, 0, 255)">
+        <p>Citta indirizzo: {{ ann.immobile?.indirizzo?.citta }}</p>
+      </div>
+
+      
+    
+
+    
+<div *ngIf="msg">
+  <div class="error-message">{{ msg }}</div>
+</div>
+
+  </div>
+
+
+</div>
+     
+</div>
+
+
+  
+
+
+
+
+
+
+
+
+  <div class="div2"  *ngIf="annunci.length > 0">
+   
+
+      <h2>Risultati della ricerca per: {{ stringa }}</h2>
+  
+      <div class="ann" *ngFor="let ann of annunci; let index = index">
+        <div>
+          <h3 *ngIf="ann.titolo">Titolo: {{ ann.titolo }}</h3>
+          <p *ngIf="ann.descrizione">Descrizione: {{ ann.descrizione }}</p>
+          <p *ngIf="ann.stato">Stato: {{ ann.stato }}</p>
+          <p *ngIf="ann.inserizione">Inserizione: {{ ann.inserizione }}</p>
+          <p *ngIf="ann.type">Tipo: {{ ann.type }}</p>
+          <p *ngIf="ann.rinnovo">Rinnovo: {{ ann.rinnovo }}</p>
+          <p *ngIf="ann.agenzia">Agenzia: {{ ann.agenzia }}</p>
+          <p *ngIf="ann.nome_agenzia">Nome agenzia: {{ ann.nome_agenzia }}</p>
+          <p *ngIf="ann.percentuale_agenzia">Percentuale agenzia: {{ ann.percentuale_agenzia }}</p>
+          <p *ngIf="ann.url_agenzia">URL agenzia: {{ ann.url_agenzia }}</p>
+          <p *ngIf="ann.nome_contatto">Nome contatto: {{ ann.nome_contatto }}</p>
+          <p *ngIf="ann.numero_telefono">Numero: {{ ann.numero_telefono }}</p>
+          <p *ngIf="ann.email_contatto">Email: {{ ann.email_contatto }}</p>
+          <img *ngIf="ann.img_logo" [attr.src]="'data:image/jpeg;base64,' + ann.img_logo" alt="Immagine">
+          
+            <!-- Other information for the announcement -->
+  
+  
+  
+          <div style="color:red">
+            <p>Superficie immobile: {{ ann.immobile?.superficie }}</p>
+  
+            <div style="width: 50%; height: auto;" class="carousel-container">
+              <carousel>
+                <slide *ngFor="let image of ann.immobile?.immagini; let i = index;">
+                  <img [src]="'data:image/jpeg;base64,' + image?.picByte" alt="Immagine" style="display: block;">
+                  <div class="carousel-caption">
+                    <h4 style="color: #ff4081; font-size: 18px; font-weight: bold;">Slide {{i}}</h4>
+                  </div>
+                </slide>
+              </carousel>
+            </div>
+          </div>
+  
+          
+  
+          <div style="color:rgb(17, 0, 255)">
+              <p>Citta indirizzo: {{ ann.immobile?.indirizzo?.citta }}</p>
+            </div>
+    
+            
+          </div>
+        </div>
+  
+  
+  
+      <div *ngIf="msg">
+        <div class="error-message">{{ msg }}</div>
+      </div>
+    
+  </div>
+</div>
+
+  

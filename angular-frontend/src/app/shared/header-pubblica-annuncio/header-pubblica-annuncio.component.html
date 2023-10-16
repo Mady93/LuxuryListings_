@@ -1,0 +1,154 @@
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <a class="navbar-brand" href="#">
+        <img src="../../../assets/img/g.png" class="logo rotateAnim" alt="icona.png">
+  
+  
+        <svg width="200" viewBox="0 0 660 150">
+          <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="move-text">
+            Luxury Listings
+          </text>
+        </svg>
+      </a>
+  
+  
+  
+    <button *ngIf="showNavbarToggle" class="navbar-toggler" type="button" [ngClass]="{ 'collapsed': !isToggleOpen }"
+      (click)="toggleNavbar()" [attr.aria-expanded]="isToggleOpen ? 'true' : 'false'" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
+      
+      <ul class="navbar-nav flex-column flex-sm-row">
+       
+      </ul>
+    </div>
+    
+
+
+    <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
+      
+      <ul class="navbar-nav flex-column flex-sm-row">
+       
+      </ul>
+    </div>
+    
+
+
+    <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
+      
+      <ul class="navbar-nav flex-column flex-sm-row">
+       
+      </ul>
+    </div>
+    
+
+   
+    
+
+
+
+
+
+
+    
+    <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
+      <ul class="navbar-nav flex-column flex-sm-row">
+
+        
+
+        <li class="nav-item sposta">
+          <a class="nav-link" routerLink="/*"><fa-icon [icon]="iconaInsert"></fa-icon>Vendi casa</a>
+        </li>
+  
+        <li class="nav-item sposta">
+          <a class="nav-link" routerLink="/*"><fa-icon [icon]="iconaInsert"></fa-icon>Valuta casa</a>
+        </li>
+
+        <li class="nav-item sposta">
+          <a class="nav-link" routerLink="/pubblica-annuncio"><fa-icon [icon]="iconaInsert"></fa-icon>Pubblica annuncio</a>
+        </li>
+
+       
+        
+
+
+
+
+
+
+
+
+
+
+  
+  
+        <li class="nav-item sposta">
+  
+          <a link class="nav-link dropdown-toggle" type="button" (click)="isDropdownOpen = !isDropdownOpen">
+            <fa-icon class="forzato" [icon]="collapse" style="font-size: 25px;"></fa-icon>
+          </a>
+  
+          
+  
+          <ul [ngClass]="{'dropdown-menu': true, 'show': isDropdownOpen}">
+
+            
+            <li>
+              <div class="stile">
+                <a class="a" [routerLink]="['/login']">Accedi</a>
+                <div class="vertical-divider"></div> <!-- Aggiunto il div per la divisione verticale -->
+                <a class="b" [routerLink]="['/register']">Registrati</a>
+              </div>
+            </li>
+            
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-age']" (click)="isDropdownOpen = false">Messaggi</a>
+            </li>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-active']" (click)="isDropdownOpen = false">Annunci salvati</a>
+            </li>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-non-active']" (click)="isDropdownOpen = false">Ricerche salvate</a>
+            </li>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-non-active']" (click)="isDropdownOpen = false">Annunci nascosti</a>
+            </li>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-non-active']" (click)="isDropdownOpen = false">Recenti</a>
+            </li>
+  
+            <hr>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-non-active']" (click)="isDropdownOpen = false">Vendi casa</a>
+            </li>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/search-non-active']" (click)="isDropdownOpen = false">Valuta casa</a>
+            </li>
+  
+            <li>
+              <a class="dropdown-item" [routerLink]="['/pubblica-annuncio']" (click)="isDropdownOpen = false">Pubblica annuncio</a>
+            </li>
+  
+          </ul>
+  
+        </li>
+  
+  
+  
+  
+  
+      </ul>
+    </div>
+  
+  
+    </nav>
+  </header>

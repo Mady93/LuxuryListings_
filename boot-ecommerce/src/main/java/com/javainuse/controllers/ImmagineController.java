@@ -125,6 +125,20 @@ public class ImmagineController {
         }
     }
 
+
+    @Transactional(readOnly = true)
+	@GetMapping(path = "/getListImage")
+	public ResponseEntity<List<Immagine>> getImagesList() throws ResourceNotFoundException {
+		List<Immagine> immages = immagineRepository.findByNotDeletedList();
+		if (!immages.isEmpty()) {
+			return new ResponseEntity<>(immages, HttpStatus.OK);
+		} else {
+			throw new ResourceNotFoundException("No images resource was found in the database");
+		}
+	}
+
+
+
     @PostMapping(path = "/{immId:\\d+}/add", consumes = "multipart/form-data")
 	public ResponseEntity<Object> uploadImage(@PathVariable("immId") Long immId, @RequestParam("files") MultipartFile[] files)
 			throws MethodArgumentNotValidException, IllegalArgumentException, IOException {

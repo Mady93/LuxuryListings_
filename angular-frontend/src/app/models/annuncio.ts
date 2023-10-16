@@ -18,6 +18,7 @@ export class Annuncio {
     nome_contatto: string;
     numero_telefono: string;
     email_contatto: string;
+    cauzione: number;
     isActive: boolean;
     creato_da: User;
     categoria: Categoria;

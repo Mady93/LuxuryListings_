@@ -1,3 +1,6 @@
+<app-header></app-header>
+<!--<app-nav></app-nav>-->  
+
 <div class="one">
 
   <img class="img1" alt="Angular Logo" src="../../../assets/img/ll.png">
@@ -24,42 +27,30 @@
 </div>
 
 
-<!--  
-<div class="container">
-  <div class="navbar-buttons">
-    <div class="dv1">
-      <mat-form-field class="custom-select">
-        <mat-label>Select a category</mat-label>
-        <mat-select panelClass="dropdown">
-          <mat-option class="default-option"></mat-option>
-          <mat-option *ngFor="let cat of categories" value="cat.type">{{cat.type}}</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-  
-    <div class="vertical-divider"></div>
 
-    <div class="dv2">
-      <mat-form-field class="custom-search">
-        <input matInput placeholder="Search" class="search-input">
-      </mat-form-field>
-    </div>
-  </div>
-</div>
--->
 <div class="contenuto">
 
   <div class="dvs1" style="width: 50%; height: 40px;">
-    <select class="form-select form-select-sm" aria-label=".form-select-sm example">
-      <option *ngFor="let cat of categories" value="cat.type">{{cat.type}}</option>
-    </select>
+    <form novalidate [formGroup]="form">
+      <!--<select formControlName="selectedCategory" ([ngModel])="v.value" class="form-select form-select-sm" aria-label=".form-select-sm example">
+        <option #v *ngFor="let cat of categories" [value]="cat.type">{{cat.type}}</option>
+    </select>-->
+
+
+
+    <mat-select formControlName="selectedCategory" class="s1" placeholder="{{categoriaPredefinita}}">
+      <mat-option  *ngFor="let cat of categories" [value]='cat.type'>{{cat.type}}</mat-option>
+    </mat-select>
+
+
+  </form>
   </div>
 
   <div class="vertical-divider"></div>
 
   <div class="dvs2" style="width: 100%; height: 40px;">
-      <input type="search" placeholder="Inserisci provincia, regione o citta" style=" outline: none;">
-      <button class="btn bt text-right" (click)="cerca()">Search </button>
+      <input [(ngModel)]="searchString" type="search" placeholder="Inserisci provincia, regione o citta" style=" outline: none;">
+      <button style="background-color:  #ff4081;" class="btn bt text-right" (click)="cerca()">Search </button>
   </div>
 
 </div>

@@ -1,7 +1,10 @@
 import { Component, OnInit } from "@angular/core";
-import { CategoriaService } from '../../services/categoria.service';
+import { CategoriaService } from '../../services/services-model/categoria.service';
 import { HttpErrorResponse } from "@angular/common/http";
 import { Categoria } from "src/app/models/categoria";
+import { Router } from "@angular/router";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+
 
 @Component({
   selector: "app-home",
@@ -13,15 +16,29 @@ export class HomeComponent implements OnInit {
   msg: any;
   ok: any;
   categories: Categoria[];
+  categoriaPredefinita: string;
 
+  form: FormGroup;
   selectedCategory: string = '';
-  searchValue: string = '';
+  searchString: string = '';
 
 
-  constructor(private categoriaService: CategoriaService) {}
+  constructor(private categoriaService: CategoriaService,private router: Router, private fb: FormBuilder,) {}
 
   ngOnInit() {
+    
+    this.form = this.fb.group({
+      selectedCategory: ['Appartamento', Validators.required],
+    });
    
+    this.form.statusChanges.subscribe(status => {
+      if (status === 'VALID') {
+        this.selectedCategory = this.form.get('selectedCategory').value;
+        console.log('Categoria selezionata:', this.selectedCategory);
+        console.log('Validità:', this.form.get('selectedCategory').valid);
+      }
+    });
+
     this.refreshData();
   }
 
@@ -39,6 +56,7 @@ export class HomeComponent implements OnInit {
     this.categoriaService.getCategoriesList().subscribe({
       next:(res) => {
         this.categories = res;
+        this.categoriaPredefinita = this.categories[0].type;
       },
       error:(err:HttpErrorResponse) => {
 
@@ -55,12 +73,19 @@ export class HomeComponent implements OnInit {
 
 
   cerca() {
-    console.log('Categoria selezionata:', this.selectedCategory);
-    console.log('Valore di ricerca:', this.searchValue);
-    
-    
-  }
 
+    const selectedCategory = this.form.get('selectedCategory').value;
+
+    this.router.navigate(['/search'], {
+      queryParams: {
+        searchString: this.searchString,
+        selectedCategory
+      }
+    });
+
+  }
+  
+  
 
 
 

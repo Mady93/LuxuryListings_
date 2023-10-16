@@ -6,6 +6,7 @@ import java.util.Optional;
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -28,7 +29,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.javainuse.details.ApiResponse;
 import com.javainuse.entities.Immobile;
 import com.javainuse.entities.Indirizzo;
-import com.javainuse.exceptions.ConstraintTypeAndCodeAlreadyExists;
 import com.javainuse.exceptions.ResourceNotFoundException;
 import com.javainuse.repositories.AnnuncioRepository;
 import com.javainuse.repositories.ImmagineRepository;
@@ -132,7 +132,7 @@ public class ImmobileController {
     @Transactional
     @PostMapping(path = "/add/{idIndirizzo:\\d+}", consumes = {"application/json"})
     public ResponseEntity<Object> postProperty(@RequestBody @Valid Immobile immobile, @PathVariable("idIndirizzo") Long idIndirizzo)
-            throws MethodArgumentNotValidException, IllegalArgumentException, ConstraintTypeAndCodeAlreadyExists {
+            throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
 
         Optional<Indirizzo> optional = indirizzoRepository.findById(idIndirizzo);
         Indirizzo indirizzo = optional.orElseThrow(

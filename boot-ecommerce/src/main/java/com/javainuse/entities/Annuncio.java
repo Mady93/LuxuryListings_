@@ -125,6 +125,9 @@ public class Annuncio {
 	@Column(name = "deposito", precision = 7, scale = 2)
 	private double deposito;
 
+	@Column(name="cauzione", precision = 7, scale = 2)
+	private double cauzione;
+
 	@Column(name = "isActive")
 	private boolean isActive;
 	

@@ -11,3 +11,72 @@ GET http://127.0.0.1:8080/immagine/all
 
 
 
+###
+
+
+GET https://www.immobiliare.it/api/geography/city-autocomplete?idNaz=IT&qs=norma&maxRes=10
+
+
+###
+
+
+GET http://127.0.0.1:8080/addresses/getCityInfo/lat
+
+###
+
+
+#GET https://geo.immobiliare.it/v1/geocoder/geocode?q=via%20nazionale%2C%2020%20Norma%20Latina%20Lazio%20Italia&city=Norma&language=it-IT&key=immobiliare HTTP/2
+GET https://geo.immobiliare.it/v1/geocoder/geocode?q=via+monti%2C+30+Latina+Lazio+Italia&city=Latina&language=it-IT&key=immobiliare
+Referer: https://www.immobiliare.it
+
+
+###
+
+
+
+POST http://127.0.0.1:8080/addresses/getAddressMap
+Content-Type: application/json
+
+{
+    "road": "via monti",
+    "num": "30",
+    "city": "Latina",
+    "region": "Lazio"
+}
+
+
+
+###
+
+
+
+GET https://google.com/maps/vt/pb=!1m4!1m3!1i19!2i280946!3i195662!2m3!1e0!2sm!3i666407589!3m7!2sen!5e1105!12m4!1e68!2m2!1sset!2sRoadmap!4e1!5m4!1e4!8m2!1e0!1e1!6m13!1e12!2i2!19m1!1e0!20m1!1e0!26m1!4b1!39b1!44e1!50e0!67m1!1e1!23i10203575!23i47055961!23i47055961!23i47055961!23i1381033!23i1368782!23i1368785!23i4861626!23i4592408!23i4640515!23i4897086!23i4940989!23i1375050!23i4536287!23i47054629!23i47079450!23i72382377!23i72310157!28i666
+Host: www.google.com
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/118.0
+Accept: image/png
+Accept-Language: it
+Accept-Encoding: none
+Referer: https://www.google.com/
+
+
+###
+
+
+
+GET https://maps.im-cdn.it/tiles/immobiliare/17/70237/48916.png?language=it&scale=1 HTTP/1.1
+Host: maps.im-cdn.it
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/118.0
+Accept: image/avif,image/webp,*/*
+Accept-Language: it
+Accept-Encoding: gzip, deflate, br
+Referer: https://www.immobiliare.it/
+
+
+###
+
+#41.46656,12.91244
+
+
+GET https://maps.im-cdn.it/static?zoom=18&size=760x430&type=marker&markers=icon%3A%2Fstatic%2Fproperty-manager%2Fimages%2Fmap-marker___d6aa5b3f.png%7C41.46656%2C12.91244
+Host: maps.im-cdn.it
+Referer: https://www.immobiliare.it/

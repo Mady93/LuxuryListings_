@@ -1,0 +1,131 @@
+.sposta {
+    display: flex;
+   flex-direction: row;
+    justify-content: space-between;
+    //border: solid 2px blueviolet;
+    margin-top: 50px;
+    flex-direction: row;
+
+    .buttons {
+        display: flex;
+        //flex-direction: column;
+
+        .b1{
+            margin-left: 10px;
+            margin-top: 27px;;
+        }
+
+        .b2{
+            margin-top: 27px;;
+        }
+      }
+      
+      .selects {
+        display: flex;
+    
+        //flex-direction: column;
+      }
+    
+      .s1 {
+        padding: 35px;
+      }
+
+  }
+
+
+
+
+
+.centro {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: auto; /* Altezza al 100% del viewport height */
+    //border: solid 2px rgb(0, 255, 26);
+
+
+    .div1 {
+        flex: 6; /* Div1 occupa il 60% dello spazio disponibile */
+        padding: 10px; /* Aggiungi spaziatura interna se necessario */
+        border-top: solid 1px #ff4081;
+        border-right: solid 1px #ff4081;
+        align-self: stretch; /* Allinea l'altezza a quella del contenitore */
+
+        .dvv{
+            flex-direction: row;
+            display: flex;
+        }
+      }
+
+
+      
+      .div2 h1 {
+        margin-top: 0; /* Rimuovi il margine predefinito */
+      }
+
+
+
+
+      
+      .div2 {
+        flex: 4; /* Div2 occupa il 40% dello spazio disponibile */
+        padding: 10px; /* Aggiungi spaziatura interna se necessario */
+        border-top: solid 1px #ff4081;
+        align-self: stretch; /* Allinea l'altezza a quella del contenitore */
+      }
+
+  }
+  
+
+
+  .int1{
+    border: solid 2px red;
+    flex:4;
+}
+
+.int2{
+    border: solid 2px rgb(85, 0, 255);
+    flex:6;
+    padding: 20px;
+}
+
+ 
+  img {
+    width: 20%;
+    height: auto;
+  }
+
+
+
+  
+  mat-select {
+    height: 40px; 
+    font-size: 17px; 
+    border-radius: 10px 0px 10px 0px!important;
+    text-align: center;
+  }
+
+
+  .mio-contenitore {
+  display: flex;
+  margin-left: 5px;
+  
+}
+
+.vertical-divider {
+    width: 1px;
+    height: 50px;
+    background-color: #00ffff;
+    margin: 0 10px;
+    box-shadow: 0px 0px 1px 1px #e9f189;
+  }
+  
+
+  .custom-select .mat-option {
+    min-width: unset !important;
+    width: auto !important;
+  }
+
+ 
+

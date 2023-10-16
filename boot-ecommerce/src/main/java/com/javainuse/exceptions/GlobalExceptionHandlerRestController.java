@@ -228,71 +228,12 @@ public class GlobalExceptionHandlerRestController {
 	}
 
 
- 	// Viene sollevata quando un admin tenta di aggiungere il 6 admin
-	@ExceptionHandler(MaxAdminLimitExceededException.class)
-	@ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
-	public ErrorResponse<String> handleMaxRoleAdminErrorResponse(Exception ex, WebRequest request) {
-		String path = getPath(request);
-		String[] stackTraceArray = getStackTraceAsArray(ex);
-		String message = ex.getMessage();
-		int status = HttpStatus.NOT_ACCEPTABLE.value();
-		String errors = HttpStatus.NOT_ACCEPTABLE.getReasonPhrase();
-
-		return new ErrorResponse<String>(status, errors, message, stackTraceArray, path);
-	}
-
-	// Viene sollevata quando l'ultimo admin tenta di modificare il suo ruolo da admin a basso livello
-	@ExceptionHandler(MinAdminLimitRole.class)
-	@ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
-	public ErrorResponse<String> handleMinRoleAdminErrorResponse(Exception ex, WebRequest request) {
-		String path = getPath(request);
-		String[] stackTraceArray = getStackTraceAsArray(ex);
-		String message = ex.getMessage();
-		int status = HttpStatus.NOT_ACCEPTABLE.value();
-		String errors = HttpStatus.NOT_ACCEPTABLE.getReasonPhrase();
-
-		return new ErrorResponse<String>(status, errors, message, stackTraceArray, path);
-	}
-
-/*
-// Viene sollevata quando l'utente tenta di cancellare l'ultimo libro dall'ordine
-	@ExceptionHandler(MinCancelledBookLimitException.class)
-	@ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
-	public ErrorResponse<String> handleMinCancelledBookErrorResponse(Exception ex, WebRequest request) {
-		String path = getPath(request);
-		String[] stackTraceArray = getStackTraceAsArray(ex);
-		String message = ex.getMessage();
-		int status = HttpStatus.NOT_ACCEPTABLE.value();
-		String errors = HttpStatus.NOT_ACCEPTABLE.getReasonPhrase();
-
-		return new ErrorResponse<String>(status, errors, message, stackTraceArray, path);
-	}
-  */
-
-  @ResponseStatus(HttpStatus.CONFLICT)
+   @ResponseStatus(HttpStatus.CONFLICT)
 	@ExceptionHandler(DataIntegrityViolationException.class)
 	public ErrorResponse<List<String>> handleDuplicate(Exception ex, WebRequest request) {
 
 		List<String> errors = new ArrayList<>();
-		String errorMessage = "Update constraint type or/and code already exist";
-		errors.add(errorMessage);
-
-		Integer status = HttpStatus.CONFLICT.value();
-		String path = getPath(request);
-		String[] stackTraceArray = getStackTraceAsArray(ex);
-
-		return new ErrorResponse<List<String>>(status, errors, ex.getMessage(), stackTraceArray, path);
-	}
-	 
-
-
-
-  @ResponseStatus(HttpStatus.CONFLICT)
-	@ExceptionHandler(EmailAlreadyExist.class)
-	public ErrorResponse<List<String>> handleDuplicateEmail(Exception ex, WebRequest request) {
-
-		List<String> errors = new ArrayList<>();
-		String errorMessage = "Email already exist";
+		String errorMessage = "Already exist!";
 		errors.add(errorMessage);
 
 		Integer status = HttpStatus.CONFLICT.value();
@@ -302,20 +243,7 @@ public class GlobalExceptionHandlerRestController {
 		return new ErrorResponse<List<String>>(status, errors, ex.getMessage(), stackTraceArray, path);
 	}
 
-  @ResponseStatus(HttpStatus.CONFLICT)
-	@ExceptionHandler(ConstraintTypeAndCodeAlreadyExists.class)
-	public ErrorResponse<List<String>> handleDuplicateConstraintTypeAndCode(Exception ex, WebRequest request) {
 
-		List<String> errors = new ArrayList<>();
-		String errorMessage = "Constraint type or/and code already exist";
-		errors.add(errorMessage);
-
-		Integer status = HttpStatus.CONFLICT.value();
-		String path = getPath(request);
-		String[] stackTraceArray = getStackTraceAsArray(ex);
-
-		return new ErrorResponse<List<String>>(status, errors, ex.getMessage(), stackTraceArray, path);
-	}
 
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	@ExceptionHandler(ImageUploadException.class)

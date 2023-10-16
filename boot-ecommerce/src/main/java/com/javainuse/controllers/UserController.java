@@ -34,11 +34,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.javainuse.details.ApiResponse;
 import com.javainuse.entities.User;
-import com.javainuse.exceptions.EmailAlreadyExist;
-import com.javainuse.exceptions.MaxAdminLimitExceededException;
-import com.javainuse.exceptions.MinAdminLimitRole;
-//import com.javainuse.exceptions.MaxAdminLimitExceededException;
-//import com.javainuse.exceptions.MinAdminLimitRole;
 import com.javainuse.exceptions.ResourceNotFoundException;
 import com.javainuse.repositories.UserRepository;
 import com.javainuse.services.ServiceUser;
@@ -54,8 +49,6 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 
-
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 
@@ -77,7 +70,7 @@ public class UserController {
 	}
 
 
-    @PostMapping(path = "/setPubKey", consumes = "text/plain")
+	@PostMapping(path = "/setPubKey", consumes = "text/plain")
 	public ResponseEntity<Object> setPubKey(@RequestBody String key) {
 
 		this.pubKey = key;
@@ -99,7 +92,8 @@ public class UserController {
 		return keyFactory.generatePublic(keySpec);
 	}
 
-	// funzione che calcola quanti secondi di validita' ha il token master, utilizzata per il refresh token
+	// funzione che calcola quanti secondi di validita' ha il token master
+	// utilizzato per il refresh token
 	long getExpInSeconds(String token) throws Exception {
 
 		try {
@@ -112,16 +106,17 @@ public class UserController {
 					.parseClaimsJws(token);
 			Claims claims = jws.getBody();
 
-			// verifica che il token non sia scaduto
+			// Esempio: verifica che il token non sia scaduto
 			Date expirationDate = claims.getExpiration();
 			Date now = new Date();
-			
+			// return !expirationDate.before(now);
+
 			long diff = expirationDate.getTime() - now.getTime();
 			diff = diff / 1000;
 
 			return diff;
 
-		} catch (Exception e) {
+		} catch (/*JwtException | IllegalArgumentException e*/Exception e) {
 			// Il token è scaduto o non è valido
 			return 0;
 		}
@@ -132,8 +127,7 @@ public class UserController {
 	public ResponseEntity<Object> saveToken(@RequestBody String data)
 			throws JsonMappingException, JsonProcessingException {
 
-		//Map<String, Object> req = new ObjectMapper().readValue(data, Map.class);
-        Map<String, Object> req = new ObjectMapper().readValue(data, new TypeReference<Map<String, Object>>() {});
+		Map<String, Object> req = new ObjectMapper().readValue(data, Map.class);
 		Long uid = Long.parseLong(req.get("uid").toString());
 		String token = req.get("token").toString();
 
@@ -149,15 +143,16 @@ public class UserController {
 	}
 
 	@PostMapping(path = "/register", consumes = "application/json")
-	public ResponseEntity<Object> register(@RequestBody @Valid User user)
-			throws MethodArgumentNotValidException, IllegalArgumentException, ResourceNotFoundException {
-
-		user.setType("User"); // Imposta il ruolo di default come 'User'
+	public ResponseEntity<Object> register(@RequestBody @Valid User user) throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
+   
+        user.setActive(true);
+        user.setType("User"); // Imposta il ruolo di default come 'User'
 		userRepository.save(user);
 
 		String message = "User registered successfully";
 		return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
-	}
+
+}
 
 	@PostMapping(path = "/login", consumes = "application/json")
 	public ResponseEntity<Object> login(@RequestBody User user)
@@ -248,54 +243,13 @@ public class UserController {
 
 	@PostMapping(path = "/add", consumes = "application/json")
 	public ResponseEntity<Object> postUserAdmin(@RequestBody @Valid User user)
-        throws MethodArgumentNotValidException, IllegalArgumentException, EmailAlreadyExist {
-    try {
+        throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
+   
         user.setActive(true);
         userRepository.save(user);
         String message = "User created successfully";
         return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
-    } catch (DataIntegrityViolationException ex) {
-        throw new EmailAlreadyExist("Email already exists", ex);
-    }
 }
-
-	// Vincoli : massimo 5 admin e minimo 1 admin
-	@PostMapping(path = "/setRole", consumes = "application/json")
-	public ResponseEntity<Object> setRole(@RequestBody JsonNode data)
-			throws MethodArgumentNotValidException, IllegalArgumentException, MaxAdminLimitExceededException,
-			MinAdminLimitRole {
-
-		Long uid = data.get("uid").asLong();
-		Optional<User> optional = userRepository.findById(uid);
-		User user = optional.orElseThrow(
-				() -> new ResourceNotFoundException("Unable to retrieve the resource. The user resource with ID: " + uid
-						+ " was not found in the database"));
-
-		String role = data.get("role").asText();
-
-		if ("Admin".equalsIgnoreCase(role)) {
-			// Conta il numero di utenti con ruolo "admin"
-			long adminCount = userRepository.countByType("Admin");
-
-			if (adminCount >= 5) {
-				throw new MaxAdminLimitExceededException("Maximum administrators limit reached!");
-			}
-
-		} else if ("User".equalsIgnoreCase(role) || "Seller".equalsIgnoreCase(role) || "Order".equalsIgnoreCase(role) || "Marketing".equalsIgnoreCase(role)) {
-			// Verifica se l'utente è l'ultimo admin e sta cercando di cambiare il ruolo da Admin a "User" o "Seller"
-			long adminCount = userRepository.countByType("Admin");
-			if (adminCount == 1 && user.getType().equalsIgnoreCase("admin")) {
-				throw new MinAdminLimitRole("You cannot change the role of the last admin!");
-			}
-		}
-
-		user.setType(role);
-		userRepository.save(user);
-
-		Map<String, String> responseMap = new HashMap<>();
-		responseMap.put("res", "Role successfully modified!");
-		return ResponseEntity.status(HttpStatus.OK).body(responseMap);
-	}
 
 	@GetMapping(path = "/{id:\\d+}/one")
 	public ResponseEntity<User> getUserById(@PathVariable("id") Long id)
@@ -351,7 +305,6 @@ public class UserController {
 		}
 	}
 
-	// Entity Manager => UserService => delete user by id EXCEPT the last 'Admin'
 	@DeleteMapping(path = "/{userId:\\d+}/delete")
 	public ResponseEntity<Object> deleteUser(@PathVariable("userId") Long userId)
 			throws ResourceNotFoundException, IllegalArgumentException, AccessDeniedException {
@@ -369,11 +322,10 @@ public class UserController {
 		}
 	}
 
-	// Entity Manager => UserService => DELETE ALL USERS EXCEPT ALL 'Admin'
 	@DeleteMapping(path = "/deleteAll")
 	public ResponseEntity<ApiResponse> deleteUsers() throws IllegalArgumentException, RuntimeException {
 
-		userService.deleteAllExceptAdmin();
+		userService.deleteAll();
 		String message = "Users and their associated data have been deleted successfully";
 		return ResponseEntity.status(HttpStatus.OK).body(new ApiResponse(HttpStatus.OK.value(), message));
 	}

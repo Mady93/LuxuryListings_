@@ -1,0 +1,43 @@
+<!--
+    <div *ngIf="images.length > 0">
+
+ <carousel *ngFor="let image of images">
+    <slide>
+        <img [src]="'data:image/jpeg;base64,' + image.picByte" alt="Immagine">
+    </slide>
+
+  </carousel>
+  
+  </div>
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div *ngIf="images.length > 0" style="width: 50%; height: auto;" class="carousel-container">
+   <carousel [noWrap]="noWrapSlides" [showIndicators]="showIndicator" >
+      <slide *ngFor="let image of images; let index=index">
+         <img [src]="'data:image/jpeg;base64,' + image.picByte" alt="Immagine" style="display: block; width: 100%;">
+         <div class="carousel-caption">
+			<h4 style="color: #ff4081; font-size: 18px; font-weight: bold;">Slide {{index}}</h4>
+            <!--<p>{{slide.text}}</p>-->
+         </div>
+      </slide>
+   </carousel>
+</div>
+ <!--  <br/>
+   <div>
+      <div class="checkbox">
+         <label><input type="checkbox" [(ngModel)]="noWrapSlides">Disable Slide Looping</label>
+         <label><input type="checkbox" [(ngModel)]="showIndicator">Enable Indicator</label>
+      </div>
+   </div>-->

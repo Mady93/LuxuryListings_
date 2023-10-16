@@ -250,16 +250,16 @@ public class EcommerceApplication implements CommandLineRunner{
 		Categoria cat13 = catRepo.save(c13);
 
 
-		Indirizzo i1 = new Indirizzo("Roma" , "123" , "00100" , "Lazio" , "Roma (RM)" , "Roma");
+		Indirizzo i1 = new Indirizzo("Roma" , "123" , "00100" , "Lazio" , "RM" , "Roma");
 		i1.setActive(true);
 		
-		Indirizzo i2 = new Indirizzo("Corso Italia" , "456","20100" , "Lombardia" , "Milano (MI)" , "Milano");
+		Indirizzo i2 = new Indirizzo("Corso Italia" , "456","20100" , "Lombardia" , "MI" , "Milano");
 		i2.setActive(true);
 
-		Indirizzo i3 = new Indirizzo("Viale della Vittoria" , "789" , "30100" , "Veneto" , "Venezia (VE)" , "Venezia");
+		Indirizzo i3 = new Indirizzo("Viale della Vittoria" , "789" , "30100" , "Veneto" , "VE" , "Venezia");
 		i3.setActive(true);
 		
-		Indirizzo i4 = new Indirizzo("Roma" , "15" , "34100" , "Friuli Venezia Giulia" , "Trieste (TS)" , "Trieste");
+		Indirizzo i4 = new Indirizzo("Roma" , "15" , "34100" , "Friuli Venezia Giulia" , "TS" , "Trieste");
 		i4.setActive(true);
 		
 		Indirizzo ind1 = indRepo.save(i1);
@@ -297,9 +297,17 @@ public class EcommerceApplication implements CommandLineRunner{
 		immRepo.save(immobile2);
 
 
+		
 
-		Annuncio ann1 = new Annuncio(u1, cat1, immobile1);
+		 byte[] bookImage1 = loadOneImage("C:/Users/gianluca.grasso/Desktop/3ml-Informatica/LuxuryListings/logo/l.png"); 
+
+		 Annuncio ann1 = new Annuncio("Ciao","Questo è il primo annuncio",attivo,vendita,false,null,0,null,"pippo baudo","3298767865","pippo@gmail.com",bookImage1,500,u1, cat1, immobile1);
+		 Annuncio ann2 = new Annuncio(u2, cat2, immobile2);
+
+		/*
+		 Annuncio ann1 = new Annuncio(u1, cat1, immobile1);
 		Annuncio ann2 = new Annuncio(u2, cat2, immobile2);
+		 */
 
 		annRepo.save(ann1);
 		annRepo.save(ann2);

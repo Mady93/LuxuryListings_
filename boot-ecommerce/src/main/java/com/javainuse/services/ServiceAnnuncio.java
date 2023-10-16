@@ -1,6 +1,7 @@
 package com.javainuse.services;
 
 import java.nio.file.AccessDeniedException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,7 +13,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.javainuse.entities.Annuncio;
+import com.javainuse.entities.Categoria;
 import com.javainuse.entities.Immobile;
+import com.javainuse.entities.Indirizzo;
+import com.javainuse.enums.TipoAnnunci;
 import com.javainuse.exceptions.ResourceNotFoundException;
 import com.javainuse.repositories.AnnuncioRepository;
 import com.javainuse.repositories.ImmobileRepository;
@@ -93,4 +97,46 @@ public class ServiceAnnuncio {
 
         annuncioRepository.saveAll(annunci);
     }
+
+
+
+    @Transactional(readOnly = true)
+    public List<Annuncio> getAnnunciByProvinciaRegioneCitta(String stringa, String categoria) throws ResourceNotFoundException, IllegalArgumentException {
+        List<Annuncio> annunci = new ArrayList<>();
+    
+        List<Annuncio> allAnnunci = annuncioRepository.findAll();
+    
+        for (Annuncio annuncio : allAnnunci) {
+
+            TipoAnnunci ann = annuncio.getType();
+
+            Categoria categ = annuncio.getCategoria();
+    
+            // Controlla se l'annuncio ha la categoria specificata
+            if (categ != null && categ.getType().equalsIgnoreCase(categoria) && ann == TipoAnnunci.VENDITA) {
+
+            //if (categ != null && categ.getType().equalsIgnoreCase(categoria)) {
+                Immobile immobile = annuncio.getImmobile();
+    
+                if (immobile != null) {
+                    Indirizzo indirizzo = immobile.getIndirizzo();
+    
+                    if (indirizzo != null) {
+                        String provincia = indirizzo.getProvincia();
+                        String regione = indirizzo.getRegione();
+                        String citta = indirizzo.getCitta();
+    
+                        if (provincia.equalsIgnoreCase(stringa) || regione.equalsIgnoreCase(stringa) || citta.equalsIgnoreCase(stringa)) {
+                            annunci.add(annuncio);
+                        }
+                    }
+                }
+            }
+        }
+    
+        return annunci;
+    }
+    
+
+
 }
