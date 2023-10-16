@@ -28,7 +28,7 @@ import lombok.ToString;
 @Setter
 @Valid
 
-@NamedQuery(name = "Categoria.existsByTypeAndCodeActive", query = "SELECT CASE WHEN COUNT(c) > 0 THEN true ELSE false END FROM Categoria c WHERE c.codice = :codice AND c.type = :type AND c.isActive = true")
+@NamedQuery(name = "Categoria.existsByTypeActive", query = "SELECT CASE WHEN COUNT(c) > 0 THEN true ELSE false END FROM Categoria c WHERE c.type = :type AND c.isActive = true")
 @NamedQuery(name = "Categoria.findByType", query = "SELECT c FROM Categoria c WHERE c.type = :type AND c.isActive is true")
 @NamedQuery(name = "Categoria.findByNotDeleted", query = "SELECT c FROM Categoria c WHERE c.isActive is true")
 @NamedQuery(name = "Categoria.countByNotDeleted", query = "SELECT count(c) FROM Categoria c WHERE c.isActive is true")
@@ -37,10 +37,6 @@ import lombok.ToString;
 @NamedQuery(name = "Categoria.countByDeleted", query = "SELECT count(c) FROM Categoria c WHERE c.isActive is false") 
 @NamedQuery(name = "Categoria.findByNotDeletedList", query = "SELECT c FROM Categoria c WHERE c.isActive is true")
 @Entity
-@Table(name = "categoria", uniqueConstraints = {
-        @UniqueConstraint(columnNames = "type", name = "unique_type_constraint"),
-        @UniqueConstraint(columnNames = "codice", name = "unique_codice_constraint")
-})
 public class Categoria {
 
 	@Id
@@ -53,18 +49,11 @@ public class Categoria {
     @Column(name = "type", unique = true)
     private String type;
 	
-	@NotNull(message = "Code must not be null")
-	//@NotBlank(message = "Code must not be blank")
-	@Pattern(regexp = "^.{3,3}$", message = "Code must have 3 characters")
-	@Column(name = "codice", unique = true)
-	private String codice;
-	
 	@Column(name = "isActive")
 	private boolean isActive;
 	
-	public Categoria(String type, String codice) {
+	public Categoria(String type) {
 		this.type = type;
-		this.codice = codice;
 		this.isActive = true;
 	}
 	

@@ -144,7 +144,7 @@ public class CategoriaController {
 			Categoria existing = optional.get();
 
 			
-			if (existing.getId().equals(categoria.getId()) && existing.getCodice().equals(categoria.getCodice()) && existing.getType().equals(categoria.getType())) {
+			if (existing.getId().equals(categoria.getId()) && existing.getType().equals(categoria.getType())) {
 				
 				categoriaRepository.save(existing);
 
@@ -152,17 +152,16 @@ public class CategoriaController {
 				return ResponseEntity.status(HttpStatus.OK).body(new ApiResponse(HttpStatus.OK.value(), message));
 			} else {
 				
-				if (!existing.getCodice().equals(categoria.getCodice()) && !existing.getType().equals(categoria.getType())) {
+				if (!existing.getType().equals(categoria.getType())) {
 					
-					if (categoriaRepository.existsByTypeAndCodeActive(categoria.getCodice(), categoria.getType())) {
+					if (categoriaRepository.existsByTypeActive(categoria.getType())) {
 						return ResponseEntity.status(HttpStatus.CONFLICT)
-								.body(new ApiResponse(HttpStatus.CONFLICT.value(), "Constraint already exists"));
+								.body(new ApiResponse(HttpStatus.CONFLICT.value(), "Type already exist"));
 					}
 				}
 
 				existing.setType(categoria.getType());
-				existing.setCodice(categoria.getCodice());
-
+				
 				categoriaRepository.save(existing);
 
 				String message = "Category updated successfully";

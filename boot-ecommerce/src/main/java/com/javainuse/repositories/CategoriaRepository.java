@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CategoriaRepository extends JpaRepository<Categoria, Long>{
 
-    boolean existsByTypeAndCodeActive(String codice, String type);
+    boolean existsByTypeActive(String type);
 
     Categoria findByType(String type);
 

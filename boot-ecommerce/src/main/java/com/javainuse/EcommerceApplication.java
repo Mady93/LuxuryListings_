@@ -195,43 +195,43 @@ public class EcommerceApplication implements CommandLineRunner{
 		String acri = "ac";
 
 
-		Categoria c1 = new Categoria("Appartamento","APP");
+		Categoria c1 = new Categoria("Appartamento");
 		c1.setActive(true);
 
-		Categoria c2 = new Categoria("Attico mansarda","ATT");
+		Categoria c2 = new Categoria("Attico mansarda");
 		c2.setActive(true);
 
-		Categoria c3 = new Categoria("Casa indipendente","IND");
+		Categoria c3 = new Categoria("Casa indipendente");
 		c3.setActive(true);
 		
-		Categoria c4 = new Categoria("Rustico casale","RUS");
+		Categoria c4 = new Categoria("Rustico casale");
 		c4.setActive(true);
 		
-		Categoria c5 = new Categoria("Negozio / Locale commerciale","NEG");
+		Categoria c5 = new Categoria("Negozio / Locale commerciale");
 		c5.setActive(true);
 		
-		Categoria c6 = new Categoria("Ufficio / Studio","UFF");
+		Categoria c6 = new Categoria("Ufficio / Studio");
 		c6.setActive(true);
 		
-		Categoria c7 = new Categoria("Garage / Box auto","BOX");
+		Categoria c7 = new Categoria("Garage / Box auto");
 		c7.setActive(true);
 		
-		Categoria c8 = new Categoria("Villa / Viletta","VIL");
+		Categoria c8 = new Categoria("Villa / Viletta");
 		c8.setActive(true);
 		
-		Categoria c9 = new Categoria("Capannone","CAP");
+		Categoria c9 = new Categoria("Capannone");
 		c9.setActive(true);
 		
-		Categoria c10 = new Categoria("Loft","LOF");
+		Categoria c10 = new Categoria("Loft");
 		c10.setActive(true);
 		
-		Categoria c11 = new Categoria("Magazzino","MAG");
+		Categoria c11 = new Categoria("Magazzino");
 		c11.setActive(true);
 		
-		Categoria c12 = new Categoria("Terreno agricolo","TRA");
+		Categoria c12 = new Categoria("Terreno agricolo");
 		c12.setActive(true);
 		
-		Categoria c13 = new Categoria("Terreno edificabile","TRE");
+		Categoria c13 = new Categoria("Terreno edificabile");
 		c13.setActive(true);
 		
 
