@@ -1,0 +1,329 @@
+<app-header-nuovo-annuncio></app-header-nuovo-annuncio>
+
+
+ <!--<div class="row text-center" style="margin-top: calc(100% - 89%);">
+    <div class="col-md-4">
+      <div class="btn-group">
+        <div
+        class="btn btn-light" style="color: #00b3ff;"
+          mwlCalendarPreviousView
+          [view]="view"
+          [(viewDate)]="viewDate"
+          (viewDateChange)="closeOpenMonthViewDay()"
+        >
+          Previous
+
+        </div>
+        <div
+        class="btn btn-light" style="color: #ff0055;"
+        mwlCalendarToday
+        [(viewDate)]="viewDate"
+        >
+          Oggi
+        </div>
+        <div
+        class="btn btn-light" style="color: #00b3ff;"
+          mwlCalendarNextView
+          [view]="view"
+          [(viewDate)]="viewDate"
+          (viewDateChange)="closeOpenMonthViewDay()"
+        >
+          Next
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">-->
+      <!--<h3 style="color: #ff0055; font-size: 20px;">{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>-->
+    <!--<h3 style="font-size: 20px; text-align: center;"><fa-icon style="color: #ff0055;" [icon]="calend"></fa-icon> {{ viewDate | date:'d/M/yyyy' }} 
+        <span style="left: 5%; position: relative;"><fa-icon style="color: #ff0055;" [icon]="time"></fa-icon> {{ viewDate | date:'H:mm' }}</span></h3>
+       
+  
+      </div>
+      <div class="col-md-4">
+        <div class="btn-group">
+  
+          <div class="btn btn-light" style="color: #00b3ff;"
+            (click)="setView(CalendarView.Month)"
+            [class.active]="view === CalendarView.Month" >Mese</div>
+         
+          <div class="btn btn-light" style="color: #00b3ff;"
+            (click)="setView(CalendarView.Week)"
+            [class.active]="view === CalendarView.Week" >Settimana</div>
+         
+          <div class="btn btn-light" style="color: #00b3ff;"
+            (click)="setView(CalendarView.Day)"
+            [class.active]="view === CalendarView.Day" >Giorno</div>
+         
+        </div>
+      </div>
+    </div>
+    <br />
+    <div [ngSwitch]="view" style="margin-top: 5%;">
+  
+      <mwl-calendar-month-view
+        *ngSwitchCase="CalendarView.Month"
+        [viewDate]="viewDate"
+        [events]="events"
+        [refresh]="refresh"
+        [activeDayIsOpen]="activeDayIsOpen"
+        (dayClicked)="dayClicked($event.day)"
+        (eventClicked)="handleEvent('Clicked', $event.event)"
+        (eventTimesChanged)="eventTimesChanged($event)" >
+      </mwl-calendar-month-view>
+  
+     <mwl-calendar-week-view  
+        *ngSwitchCase="CalendarView.Week"
+        [viewDate]="viewDate"
+        [events]="events"
+        [refresh]="refresh"
+        (eventClicked)="handleEvent('Clicked', $event.event)"
+        (eventTimesChanged)="eventTimesChanged($event)" 
+        [ngClass]="{'cal-month-view cal-open-day-events': hasAppointments }" >
+      </mwl-calendar-week-view>
+  
+    <mwl-calendar-day-view
+        *ngSwitchCase="CalendarView.Day"
+        [viewDate]="viewDate"
+        [events]="events"
+        [refresh]="refresh"
+        (eventClicked)="handleEvent('Clicked', $event.event)"
+        (eventTimesChanged)="eventTimesChanged($event)" >
+      </mwl-calendar-day-view>
+      
+    </div>-->
+  
+
+
+
+
+  <div class="row text-center" style="margin-top: calc(100% - 89%);">
+    <div class="col-md-4">
+      <div class="btn-group">
+        <div class="btn btn-light" style="color: #00b3ff;" (click)="previousView()">Previous</div>
+        <div class="btn btn-light" style="color: #ff0055;" (click)="todayView()"> Oggi</div>
+        <div class="btn btn-light" style="color: #00b3ff;" (click)="nextView()">Next</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <h3 style="font-size: 20px; text-align: center;">
+        <fa-icon style="color: #ff0055;" [icon]="calend"></fa-icon>{{ viewDate | date:'d/M/yyyy' }}
+        <span style="left: 5%; position: relative;">
+          <fa-icon style="color: #ff0055;" [icon]="time"></fa-icon>{{ viewDate | date:'H:mm' }}</span>
+      </h3>
+    </div>
+    <div class="col-md-4">
+      <div class="btn-group">
+        <div class="btn btn-light" style="color: #00b3ff;" (click)="setView(CalendarView.Month)">Mese</div>
+        <div class="btn btn-light" style="color: #00b3ff;" (click)="setView(CalendarView.Week)">Settimana</div>
+        <div class="btn btn-light" style="color: #00b3ff;" (click)="setView(CalendarView.Day)">Giorno</div>
+      </div>
+    </div>
+  </div>
+  <br />
+  
+  <div [ngSwitch]="view" style="margin-top: 5%;">
+    <mwl-calendar-month-view
+      *ngSwitchCase="CalendarView.Month"
+      [viewDate]="viewDate"
+      [events]="events"
+      [refresh]="refresh"
+      [activeDayIsOpen]="activeDayIsOpen"
+      (dayClicked)="dayClicked($event.day)"
+      (eventClicked)="handleEvent('Clicked', $event.event)"
+      (eventTimesChanged)="eventTimesChanged($event)"
+    ></mwl-calendar-month-view>
+    
+    <mwl-calendar-week-view
+      *ngSwitchCase="CalendarView.Week"
+      [viewDate]="viewDate"
+      [events]="events"
+      [refresh]="refresh"
+      (eventClicked)="handleEvent('Clicked', $event.event)"
+      (eventTimesChanged)="eventTimesChanged($event)"
+    ></mwl-calendar-week-view>
+
+    <mwl-calendar-day-view
+      *ngSwitchCase="CalendarView.Day"
+      [viewDate]="viewDate"
+      [events]="events"
+      [refresh]="refresh"
+      (eventClicked)="handleEvent('Clicked', $event.event)"
+      (eventTimesChanged)="eventTimesChanged($event)"
+    ></mwl-calendar-day-view>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <!-- Everything you see below is just for the demo, you don't need to include it in your app -->
+  
+  <br /><br /><br />
+  
+  <h3>
+    <!--Modifica evento
+   <button class="btn btn-primary float-end" (click)="addEvent()">Add new</button>--> 
+    <button mat-raised-button color="accent" class="float-end" (click)="addEvent()">Aggiungi</button>
+    <div class="clearfix"></div>
+  </h3>
+  
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Titolo</th>
+          <th>Colore primario</th>
+          <th>Secondario + testo colore</th>
+          <th>Inizio appuntamento</th>
+          <th>Fine appuntamento</th>
+          <th>Durata</th>
+          <th>Rimuovi</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let event of events">
+          <td>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="event.title"
+              (keyup)="refresh.next()"
+            />
+          </td>
+          <td>
+            <input
+              type="color"
+              [(ngModel)]="event.color.primary"
+              (change)="refresh.next()"
+            />
+          </td>
+          <td>
+            <input
+              type="color"
+              [(ngModel)]="event.color.secondary"
+              (change)="refresh.next()"
+            />
+            <input
+              type="color"
+              [ngModel]="event.color.secondaryText ?? '#1e90ff'"
+              (ngModelChange)="event.color.secondaryText = $event"
+              (change)="refresh.next()"
+            />
+          </td>
+          <td>
+            <input
+              class="form-control"
+              type="text"
+              mwlFlatpickr
+              [(ngModel)]="event.start"
+              (ngModelChange)="refresh.next()"
+              [altInput]="true"
+              [convertModelValue]="true"
+              [enableTime]="true"
+              dateFormat="F j, Y H:i"
+              altFormat="H:i d/m/Y"
+              placeholder="Not set"
+            />
+          </td>
+         <!--dateFormat="Y-m-dTH:i"
+            altFormat="F j, Y H:i"--> 
+          <td>
+            <input
+              class="form-control"
+              type="text"
+              mwlFlatpickr
+              [(ngModel)]="event.end"
+              (ngModelChange)="refresh.next()"
+              [altInput]="true"
+              [convertModelValue]="true"
+              [enableTime]="true"
+              dateFormat="F j, Y H:i"
+              altFormat="H:i d/m/Y"
+              placeholder="Not set"
+            />
+          </td>
+          <td>
+            <input
+              type="text"
+              readonly
+              placeholder="1 ora"
+            />
+          </td>
+          <td>
+           <!-- <button class="btn btn-danger" (click)="deleteEvent(event)">Delete</button>-->
+            <button mat-raised-button color="warn" (click)="deleteEvent(event)">Cancella</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+    <ng-template #modalContent let-close="close">
+      <!-- <div class="modal-header">
+         <h5 class="modal-title">Event action occurred</h5>
+         <button type="button" class="close" (click)="close()">
+           <span aria-hidden="true">&times;</span>
+         </button>
+        </div> 
+        <div class="modal-body">
+      
+          <div>  Action:
+           <pre>{{ modalData?.action }}</pre>
+          </div>
+         <div>
+            Event: <pre>{{ modalData?.event.meta | json }}</pre>
+        </div>
+       </div>
+   
+       <div class="modal-footer">
+         <button type="button" class="btn btn-outline-secondary" (click)="close()">OK</button>
+       </div>-->
+
+       <div class="modal-header">
+        <span style="color: #ff0055; border-bottom: solid 1px #ff0055;">Informazioni:</span>
+       </div>
+   
+       <div class="modal-body">
+
+         <div>
+           <div *ngFor="let key of getObjectKeys(modalData?.event.meta)">
+             <ng-container *ngIf="getObjectValue(modalData?.event.meta, key) !== null">
+               {{ key }}: {{ getObjectValue(modalData?.event.meta, key) }}
+             </ng-container>
+           </div>
+         </div>
+       
+         <div *ngIf="modalData?.event?.meta?.state === 'Aperta'" style="margin-top: 5%">
+           <button class="b1" mat-raised-button color="accent" (click)="Accetta()">ACCETTA</button>
+           <button class="b2" mat-raised-button color="warn" (click)="Rifiuta()">RIFIUTA</button>
+         </div>
+
+        </div>
+       
+         <div class="modal-footer">
+          <button mat-raised-button color="warn" style="color: #ff0055; background-color: white; border: solid 1px #ff0055;" (click)="close()">CLOSE</button>
+        </div>
+     
+       
+     </ng-template>
+     
+  
+
+
+
+  <div class="custom-margin">
+    <p *ngIf='msg' [innerHTML]="msg" class="paragraph"></p>
+    <!--<p *ngIf='ok' [innerHTML]="ok" class="success"></p>-->
+</div>

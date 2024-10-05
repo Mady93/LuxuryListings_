@@ -1,0 +1,354 @@
+<app-header-nuovo-annuncio></app-header-nuovo-annuncio>
+
+
+
+
+
+
+<div *ngIf="allAnnunci" class="custom">
+
+    <div class="align">
+        <h1 class="size">My Advertisements</h1>
+    </div>
+
+    <br>
+   
+    <div style="text-align: center;">
+        <button mat-raised-button color="warn" (click)="deleteAllAnnunci()">Cancel all advertisements</button>
+    </div>
+    
+    <br>
+    <br>
+
+    <div
+        *ngFor="let ann of annunci | paginate: {itemsPerPage: size, currentPage: page, totalItems: allAnnunci}; let i = index">
+        <details [open]=false>
+
+            <summary>
+                <b>
+                    <span style="color: #001aff;">#{{ann.id}} </span>
+                    <span style="color: white;">{{ann.inserzione | date: 'dd/MM/yyyy'}} {{ann.inserzione | date:
+                        'HH:mm:ss':'GMT'}}</span>
+                </b>
+
+                <div class="bbbtn">
+                    <!--<button class="upd" mat-raised-button color="accent" (click)="updateAnnuncio(ann.id)">Update
+                        advertisement</button>-->
+                    <button class="upd" mat-raised-button style="background-color:white; color:#ff4081"
+                        (click)="updateAnnuncio(ann.id)">Update
+                        advertisement</button>
+                    <button mat-raised-button color="warn" (click)="deleteAnnuncio(ann.id)">Cancel
+                        advertisement</button>
+                </div>
+
+            </summary>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+
+                            <th>Titolo</th>
+                            <th>Descrizione</th>
+                            <th>Stato</th>
+                            <th>Inserzione</th>
+                            <th>Tipo</th>
+                            <th *ngIf="ann.rinnovo">Rinnovo</th>
+                            <th *ngIf="ann.agenzia">Agenzia</th>
+                            <th *ngIf="ann.nome_agenzia">Nome</th>
+                            <th *ngIf="ann.percentuale_agenzia > 0">Percentuale</th>
+                            <th *ngIf="ann.deposito > 0">Deposito</th>
+                            <th *ngIf="ann.cauzione > 0">Cauzione</th>
+                            <th>Stato</th>
+                            <th>Inserzionista</th>
+                            <th>Categoria</th>
+                            <th>Immobile</th>
+                            <th>Logo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ann.titolo}}</td>
+                            <td>{{ann.descrizione}}</td>
+                            <td>{{ann.stato}}</td>
+                            <td>{{ ann.inserzione | date:'dd/MM/yyyy' }}</td>
+                            <td>{{ann.type}}</td>
+                            <td *ngIf="ann.rinnovo">{{ann.rinnovo | date:'dd/MM/yyyy'}}</td>
+                            <td *ngIf="ann.agenzia">{{ann.agenzia}}</td>
+                            <td *ngIf="ann.nome_agenzia">{{ann.nome_agenzia}}</td>
+                            <td *ngIf="ann.percentuale_agenzia > 0">{{ann.percentuale_agenzia}}</td>
+                            <td *ngIf="ann.deposito > 0">{{ann.deposito | currency:'EUR'}}</td>
+                            <td *ngIf="ann.cauzione > 0">{{ann.cauzione | currency:'EUR'}}</td>
+                            <td>{{ann.stato}}</td>
+                            <td>{{ann.creato_da.name}}</td>
+                            <td>{{ann.categoria.type}}</td>
+                            <td>#{{ann.immobile.id}}</td>
+                            <td><img src="data:image/jpeg;base64,{{ann.img_logo}}" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+
+
+
+                <details [open]=false>
+
+                    <summary>
+                        <summary>
+                            <b>
+                                <span style="color: white;">Detagli Immobile #{{ann.immobile?.id}}</span>
+                            </b>
+                        </summary>
+                    </summary>
+
+                    <div class="table-responsive" style="overflow-x: hidden;">
+                        <table class="table table-bordered table-striped">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th *ngIf="ann.immobile?.superficie">Superficie</th>
+                                    <th *ngIf="ann.immobile?.type_superficie">TipoSuperficie</th>
+                                    <th *ngIf="ann.immobile?.prezzo">Prezzo</th>
+                                    <th *ngIf="ann.immobile?.disponibilita">Disponibilita</th>
+                                    <th *ngIf="ann.immobile?.classe_energetica">ClasseEnergetica</th>
+                                    <th *ngIf="ann.immobile?.residenziale">Residenziale</th>
+                                    <th *ngIf="ann.immobile?.num_piano">Piano</th>
+                                    <th *ngIf="ann.immobile?.ascensore">Ascensore</th>
+                                    <th *ngIf="ann.immobile?.tot_piani >0">TotalePiani</th>
+                                    <th *ngIf="ann.immobile?.anno_costruzione">AnnoCostruzione</th>
+                                    <th *ngIf="ann.immobile?.num_vani > 0">Vani</th>
+                                    <th *ngIf="ann.immobile?.arredato">Arredato</th>
+                                    <th *ngIf="ann.immobile?.spese_condominio > 0">Condominio</th>
+                                    <th *ngIf="ann.immobile?.cucina_abitabile">CucinaAbitabile</th>
+                                    <th *ngIf="ann.immobile?.cucinotto">Cucinotto</th>
+                                    <th *ngIf="ann.immobile?.cucina_vista">CucinaAvista</th>
+                                    <th *ngIf="ann.immobile?.num_camere > 0">Camere</th>
+                                    <th *ngIf="ann.immobile?.num_bagni > 0">Bagni</th>
+                                    <th *ngIf="ann.immobile?.num_terrazzi">Terrazzi</th>
+                                    <th *ngIf="ann.immobile?.riscaldamento">Riscaldamento</th>
+                                    <th *ngIf="ann.immobile?.climatizzazione">Climatizzazione</th>
+                                    <th *ngIf="ann.immobile?.studiolo">Studiolo</th>
+                                    <th *ngIf="ann.immobile?.ripostiglio">Ripostiglio</th>
+                                    <th *ngIf="ann.immobile?.cantina">Cantina</th>
+                                    <th *ngIf="ann.immobile?.garage">Garage</th>
+                                    <th *ngIf="ann.immobile?.posto_auto">PostoAuto</th>
+                                    <th *ngIf="ann.immobile?.unita_abitatitive > 0">UnitaAbitatitive</th>
+                                    <th *ngIf="ann.immobile?.bagno_disabili > 0">BagnoDisabili</th>
+                                    <th *ngIf="ann.immobile?.altezza_soffitti > 0">AltezzaSoffitti</th>
+                                    <th *ngIf="ann.immobile?.num_vetrine_strada > 0">VetrineStrada</th>
+                                    <th *ngIf="ann.immobile?.metri_vetrine_lineari > 0">VetrineLineari</th>
+                                    <th *ngIf="ann.immobile?.ultima_attivita">UltimaAttivita</th>
+                                    <th *ngIf="ann.immobile?.dati_catastali">DatiCatastali</th>
+                                    <th *ngIf="ann.immobile?.capienza_auto > 0">CapienzaAuto</th>
+                                    <th *ngIf="ann.immobile?.capienza_moto > 0">CapienzaMoto</th>
+                                    <th *ngIf="ann.immobile?.larghezza_porta > 0">LarghezzaPorta</th>
+                                    <th *ngIf="ann.immobile?.disposizione_interni">DisposizioneInterni</th>
+                                    <th *ngIf="ann.immobile?.num_campate > 0">Campate</th>
+                                    <th *ngIf="ann.immobile?.tipo_campate">TipoCampate</th>
+                                    <th *ngIf="ann.immobile?.altezza_sottotrave > 0">AltezzaSottotrave</th>
+                                    <th *ngIf="ann.immobile?.dislivello">Dislivello</th>
+                                    <th *ngIf="ann.immobile?.accesso_strada">AccessoStrada</th>
+                                    <th *ngIf="ann.immobile?.altezza_edificabile > 0">AltezzaEdificabile</th>
+                                    <th *ngIf="ann.immobile?.area_edificabile > 0">AreaEdificabile</th>
+                                    <th *ngIf="ann.immobile?.qualifica_urbanistica">QualificaUrbanistica</th>
+                                    <th>Stato</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td *ngIf="ann.immobile?.superficie">{{ann.immobile?.superficie}}</td>
+                                    <td *ngIf="ann.immobile?.type_superficie">{{ann.immobile?.type_superficie}}</td>
+                                    <td *ngIf="ann.immobile?.prezzo">{{ann.immobile?.prezzo}}</td>
+                                    <td *ngIf="ann.immobile?.disponibilita">{{ann.immobile?.disponibilita}}</td>
+                                    <td *ngIf="ann.immobile?.classe_energetica">{{ann.immobile?.classe_energetica}}</td>
+                                    <td *ngIf="ann.immobile?.residenziale">{{ann.immobile?.residenziale}}</td>
+                                    <td *ngIf="ann.immobile?.num_piano">{{ann.immobile?.num_piano}}</td>
+                                    <td *ngIf="ann.immobile?.ascensore">{{ann.immobile?.ascensore}}</td>
+                                    <td *ngIf="ann.immobile?.tot_piani >0">{{ann.immobile?.tot_piani}}</td>
+                                    <td *ngIf="ann.immobile?.anno_costruzione">{{ann.immobile?.anno_costruzione}}</td>
+                                    <td *ngIf="ann.immobile?.num_vani > 0">{{ann.immobile?.num_vani}}</td>
+                                    <td *ngIf="ann.immobile?.arredato">{{ann.immobile?.arredato}}</td>
+                                    <td *ngIf="ann.immobile?.spese_condominio > 0">{{ann.immobile?.spese_condominio}}
+                                    </td>
+                                    <td *ngIf="ann.immobile?.cucina_abitabile">{{ann.immobile?.cucina_abitabile}}</td>
+                                    <td *ngIf="ann.immobile?.cucinotto">{{ann.immobile?.cucinotto}}</td>
+                                    <td *ngIf="ann.immobile?.cucina_vista">{{ann.immobile?.cucina_vista}}</td>
+                                    <td *ngIf="ann.immobile?.num_camere > 0">{{ann.immobile?.num_camere}}</td>
+                                    <td *ngIf="ann.immobile?.num_bagni > 0">{{ann.immobile?.num_bagni}}</td>
+                                    <td *ngIf="ann.immobile?.num_terrazzi">{{ann.immobile?.num_terrazzi}}</td>
+                                    <td *ngIf="ann.immobile?.riscaldamento">{{ann.immobile?.riscaldamento}}</td>
+                                    <td *ngIf="ann.immobile?.climatizzazione">{{ann.immobile?.climatizzazione}}</td>
+                                    <td *ngIf="ann.immobile?.studiolo">{{ann.immobile?.studiolo}}</td>
+                                    <td *ngIf="ann.immobile?.ripostiglio">{{ann.immobile?.ripostiglio}}</td>
+                                    <td *ngIf="ann.immobile?.cantina">{{ann.immobile?.cantina}}</td>
+                                    <td *ngIf="ann.immobile?.garage">{{ann.immobile?.garage}}</td>
+                                    <td *ngIf="ann.immobile?.posto_auto">{{ann.immobile?.posto_auto}}</td>
+                                    <td *ngIf="ann.immobile?.unita_abitatitive > 0">{{ann.immobile?.unita_abitatitive}}
+                                    </td>
+                                    <td *ngIf="ann.immobile?.bagno_disabili > 0">{{ann.immobile?.bagno_disabili}}</td>
+                                    <td *ngIf="ann.immobile?.altezza_soffitti > 0">{{ann.immobile?.altezza_sottotrave}}
+                                    </td>
+                                    <td *ngIf="ann.immobile?.num_vetrine_strada > 0">
+                                        {{ann.immobile?.num_vetrine_strada}}</td>
+                                    <td *ngIf="ann.immobile?.metri_vetrine_lineari > 0">
+                                        {{ann.immobile?.metri_vetrine_lineari}}</td>
+                                    <td *ngIf="ann.immobile?.ultima_attivita">{{ann.immobile?.ultima_attivita}}</td>
+                                    <td *ngIf="ann.immobile?.dati_catastali">{{ann.immobile?.dati_catastali}}</td>
+                                    <td *ngIf="ann.immobile?.capienza_auto > 0">{{ann.immobile?.capienza_auto}}</td>
+                                    <td *ngIf="ann.immobile?.capienza_moto > 0">{{ann.immobile?.capienza_moto}}</td>
+                                    <td *ngIf="ann.immobile?.larghezza_porta > 0">{{ann.immobile?.larghezza_porta}}</td>
+                                    <td *ngIf="ann.immobile?.disposizione_interni">
+                                        {{ann.immobile?.disposizione_interni}}</td>
+                                    <td *ngIf="ann.immobile?.num_campate > 0">{{ann.immobile?.num_campate}}</td>
+                                    <td *ngIf="ann.immobile?.tipo_campate">{{ann.immobile?.tipo_campate}}</td>
+                                    <td *ngIf="ann.immobile?.altezza_sottotrave > 0">
+                                        {{ann.immobile?.altezza_sottotrave}}</td>
+                                    <td *ngIf="ann.immobile?.dislivello">{{ann.immobile?.dislivello}}</td>
+                                    <td *ngIf="ann.immobile?.accesso_strada">{{ann.immobile?.accesso_strada}}</td>
+                                    <td *ngIf="ann.immobile?.altezza_edificabile > 0">
+                                        {{ann.immobile?.altezza_edificabile}}</td>
+                                    <td *ngIf="ann.immobile?.area_edificabile > 0">{{ann.immobile?.area_edificabile}}
+                                    </td>
+                                    <td *ngIf="ann.immobile?.qualifica_urbanistica">
+                                        {{ann.immobile?.qualifica_urbanistica}}</td>
+                                    <td>{{ann.immobile?.isActive}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+
+                        <details [open]=false>
+                            <summary>
+                                <summary>
+                                    <b>
+                                        <span style="color: white;">Detagli Indirizzo
+                                            #{{ann.immobile?.indirizzo?.id}}</span>
+                                    </b>
+                                </summary>
+                            </summary>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th *ngIf="ann.immobile?.indirizzo?.via">Via</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.civico">Civico</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.provincia">Provincia</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.regione">Regione</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.cap">Cap</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.citta">Citta</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.latitudine">Latitudine</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.longitudine">Longitudine</th>
+                                            <th *ngIf="ann.immobile?.indirizzo?.isActive">Stato</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td *ngIf="ann.immobile?.indirizzo?.via">{{ann.immobile?.indirizzo?.via}}
+                                            </td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.civico">
+                                                {{ann.immobile?.indirizzo?.civico}}</td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.provincia">
+                                                {{ann.immobile?.indirizzo?.provincia}}</td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.regione">
+                                                {{ann.immobile?.indirizzo?.regione}}</td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.cap">{{ann.immobile?.indirizzo?.cap}}
+                                            </td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.citta">
+                                                {{ann.immobile?.indirizzo?.citta}}</td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.latitudine">
+                                                {{ann.immobile?.indirizzo?.latitudine}}</td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.longitudine">
+                                                {{ann.immobile?.indirizzo?.longitudine}}</td>
+                                            <td *ngIf="ann.immobile?.indirizzo?.isActive">
+                                                {{ann.immobile?.indirizzo?.isActive}}</td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+
+
+
+                                <details [open]=false>
+                                    <summary>
+                                        <summary>
+                                            <b>
+                                                <span style="color: white;">Detagli Immagini
+                                                    #{{ann.immobile?.immagini[0]?.id}}</span>
+                                            </b>
+                                        </summary>
+                                    </summary>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped">
+                                            <thead class="thead-dark">
+                                                <tr>
+                                                    <th *ngIf="ann.immobile?.immagini[0]?.picByte">Foto</th>
+                                                    <th *ngIf="ann.immobile?.immagini[0]?.isActive">Stato</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td *ngIf="ann.immobile?.immagini[0]?.picByte" class="scemo">
+                                                        <div style="width:60%;">
+                                                            <carousel>
+                                                                <slide
+                                                                    *ngFor="let image of ann.immobile?.immagini; let i = index;">
+                                                                    <img [src]="toBase64(image?.picByte)"
+                                                                        alt="Immagine" style="width: 100%;">
+                                                                    <div class="carousel-caption">
+                                                                        <h4
+                                                                            style="color: #ffffff; font-size: 15px; font-weight: bold;">
+                                                                            {{i+1}} foto su
+                                                                            {{ann.immobile?.immagini.length}}</h4>
+                                                                    </div><!--[src]="'data:image/jpeg;base64,' + (image?.picByte)"
+                                                        [src]="toBase64(image?.picByte)"
+                                                    -->
+                                                                </slide>
+                                                            </carousel>
+                                                        </div>
+
+                                                    </td>
+                                                    <td style="width: 30%;" *ngIf="ann.immobile?.immagini[0]?.isActive">
+                                                        {{ann.immobile?.immagini[0]?.isActive}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </details>
+
+
+
+                            </div>
+                        </details>
+
+
+
+
+                    </div>
+                </details>
+
+
+
+
+
+            </div>
+        </details>
+
+    </div>
+
+
+
+    <div class="custom-margin d-flex justify-content-center">
+        <pagination-controls (pageChange)="renderPage($event)"></pagination-controls>
+    </div>
+
+    <div class="custom-margin">
+        <p *ngIf='msg' [innerHTML]="msg" class="paragraph"></p>
+        <!--<p *ngIf='ok' [innerHTML]="ok" class="success"></p>-->
+    </div>
+
+</div>

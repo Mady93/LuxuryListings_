@@ -9,9 +9,12 @@ import { Categoria } from '../../models/categoria';
 })
 export class CategoriaService {
 
-  private baseURL = "http://localhost:3000/categories"; 
+  
+  private baseURL = ""; 
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient) {
+    this.baseURL = "http://"+location.hostname+":3000/categories";
+  }
 
   handleError(error: HttpErrorResponse): Observable<never> {
     let errors = "";
@@ -82,6 +85,15 @@ export class CategoriaService {
       .get<Categoria>(`${this.baseURL}/${id}/one`)
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
+
+
+  getCategoryIndexByType(categoria: string): Observable<any> {
+    let cat = categoria.replace(' ', '_');
+    return this.httpClient
+    .get<any>(`${this.baseURL}/oneByType?cat=${cat}`)
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+  }
+
 
   updateCategory(updatedCategoria: Categoria): Observable<Categoria> {
     const headers = { "content-type": "application/json" };

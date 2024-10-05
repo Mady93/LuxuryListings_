@@ -6,7 +6,7 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Categoria } from 'src/app/models/categoria';
 import { CategoriaService } from 'src/app/services/services-model/categoria.service';
 
@@ -28,10 +28,19 @@ export class UserAnnuncioNuovoComponent implements OnInit {
   selectedCategory: string;
   selectedType: string;
 
+  categoria: string;
+
+  //per mostrare il html nel caso sia un agenzia
+  isVisibleAgenzia: boolean;
+  isVisiblePrivato: boolean;
+  form3: FormGroup;
+  selectedTypeAgenzia: string;
+
   constructor(
     private categoriaService: CategoriaService,
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   get circleDashoffset(): number {
@@ -47,6 +56,9 @@ export class UserAnnuncioNuovoComponent implements OnInit {
       selectedType: ['', Validators.required],
     });
 
+    this.form3 = this.fb.group({
+      selectedTypeAgenzia: ['', Validators.required],
+    });
 
 
     this.form.statusChanges.subscribe(status => {
@@ -65,6 +77,19 @@ export class UserAnnuncioNuovoComponent implements OnInit {
       }
     });
 
+    this.form3.statusChanges.subscribe(status => {
+      if (status === 'VALID') {
+        this.selectedTypeAgenzia = this.form3.get('selectedTypeAgenzia').value;
+        console.log('Tipo selezionato:', this.selectedTypeAgenzia);
+        console.log('Validità:', this.form3.get('selectedTypeAgenzia').valid);
+      }
+    });
+
+
+    this.route.queryParams.subscribe((queryParams) => {
+      this.isVisibleAgenzia = queryParams['isVisibleAgenzia'] === 'true'; // Converto il valore da stringa a boolean
+      this.isVisiblePrivato = queryParams['isVisiblePrivato'] === 'true'; // Converto il valore da stringa a boolean
+    });
 
 
     this.refreshData();
@@ -109,4 +134,32 @@ export class UserAnnuncioNuovoComponent implements OnInit {
       },
     });
   }
+
+
+
+
+
+
+  
+  onButtonClick(buttonValue: string) {
+    this.categoria = buttonValue;
+    console.log('Pulsante cliccato:', this.categoria);
+  }
+
+
+  vai() {
+    const categoria = this.categoria;
+    const tipo = this.form3.get('selectedTypeAgenzia').value;
+
+
+    // Naviga alla tua nuova pagina con i parametri
+    this.router.navigate(['/adHandlerAgen'], {
+      queryParams: {
+        categoria,
+        tipo,
+      },
+    });
+  }
+
+
 }

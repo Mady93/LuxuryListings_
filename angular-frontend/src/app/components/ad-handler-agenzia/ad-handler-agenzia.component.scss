@@ -1,0 +1,298 @@
+.main {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+  
+    //margin-top: 100px;
+  }
+  
+  
+  .selectors {
+    border-right: 1px solid #ff4081;
+  }
+  
+  
+  .selector {
+    padding: 1em;
+    position: relative;
+    padding-right: 100px;
+  }
+  
+  
+  .selector>div:nth-child(1) {
+    font-size: 1.2em;
+  }
+  
+  
+  .selector>div:nth-child(2) {
+    color: #ff4081;
+  }
+  
+  .selector:hover {
+    background-color: #eee;
+  }
+  
+  .selector .status {
+    width: 2em;
+    height: 2em;
+    position: absolute;
+    right: 0.5em;
+    top: 0.5em;
+  }
+  
+  
+  .options {
+    padding: 1em;
+  }
+  
+  
+  
+  /*
+  .bottone-immagine {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .bottone-immagine {
+    margin: 10px;
+    margin-left: 0;
+  }
+  */
+  
+  
+  .img_container {
+    width: 500px;
+    height: 500px;
+    border-bottom: solid 1px #ff4081;
+    border-right: solid 1px #ff4081;
+  }
+  
+  .img_element {
+    /*
+    height: 46vh !important;
+   
+    margin: 0px;
+    background-size: 35vh;
+    background-repeat: no-repeat;
+    width: auto;
+    display: inline-block;
+    */
+    display: inline-block;
+    width: 20%;
+    height: 20%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    float: left;
+  
+  }
+  
+  #fileUpload {
+    display: none;
+  }
+  
+  .selected_img {
+    width: 40%;
+    height: 40%;
+  }
+  
+  
+  
+  
+  .flex-address {
+    display: flex;
+  }
+  
+  .flex-address > * {
+    margin: 0.5em;
+  }
+  
+  .ord {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .bot1 {
+      flex: 1;
+      right: 2px;
+  }
+  
+  .bot2 {
+    flex: 1;
+    left: 2px;
+  }
+  
+  
+  
+  //Media query per cellulari:
+  @media only screen and (max-width: 535px) {
+  
+  
+    .main {
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      margin-top: 120px;
+      display: flex;
+      flex-direction: row;
+    }
+  
+  
+    .selectors {
+      border-right: 1px solid #ff4081;
+      display: flex;
+      flex-direction: column;
+      width: max-content;
+    }
+  
+  
+  
+    .subSection {
+      width: min-content;
+    }
+  
+    .selector .status {
+      width: 2em;
+      height: 2em;
+      position: absolute;
+      right: 0.5em;
+      top: 0.5em;
+    }
+  
+  
+    .options {
+      padding: 1em;
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .img_container {
+      width: 230px;
+      height: 230px;
+      border-bottom: solid 1px #ff4081;
+      border-right: solid 1px #ff4081;
+    }
+  
+    .img_element {
+      display: inline-block;
+      width: 20%;
+      height: 20%;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      float: left;
+  
+    }
+  
+    .img_element input[type='file'] {
+      display: none;
+    }
+  
+    .selected_img {
+      width: 40%;
+      height: 40%;
+    }
+    
+    .bot1 {
+        flex: 1;
+        right: 2px;
+    }
+    
+    .bot2 {
+      flex: 1;
+      left: 2px;
+    }
+  
+  }
+  
+  
+  //Media query per cellulari:
+  @media only screen and (min-width: 535px) and (max-width: 740px) {
+  
+  
+    .main {
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      margin-top: 120px;
+      display: flex;
+      flex-direction: row;
+    }
+  
+  
+    .selectors {
+      border-right: 1px solid #ff4081;
+      display: flex;
+      flex-direction: column;
+      width: max-content;
+    }
+  
+  
+  
+    .subSection {
+      width: min-content;
+    }
+  
+    .selector .status {
+      width: 2em;
+      height: 2em;
+      position: absolute;
+      right: 0.5em;
+      top: 0.5em;
+    }
+  
+  
+    .options {
+      padding: 1em;
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .img_container {
+      width: 300px;
+      height: 300px;
+      border-bottom: solid 1px #ff4081;
+      border-right: solid 1px #ff4081;
+    }
+  
+    .img_element {
+      display: inline-block;
+      width: 20%;
+      height: 20%;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      float: left;
+  
+    }
+  
+    .img_element input[type='file'] {
+      display: none;
+    }
+  
+    .selected_img {
+      width: 40%;
+      height: 40%;
+    }
+    
+    .bot1 {
+      flex: 1;
+      right: 2px;
+      display: flex;
+    }
+    
+    .bot2 {
+      flex: 1;
+      right: 2px;
+      display: flex;
+    }
+  
+  
+  }
+
+
+
+

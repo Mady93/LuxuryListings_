@@ -24,8 +24,19 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { GoogleMapsModule } from '@angular/google-maps'
+import { GoogleMapsModule } from '@angular/google-maps';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatNativeDateModule } from '@angular/material/core';
+import { NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
+import { FlatpickrModule } from 'angularx-flatpickr';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 
@@ -35,6 +46,7 @@ import { ImmagineService } from './services/services-model/immagine.service';
 import { ImmobileService } from './services/services-model/immobile.service';
 import { IndirizzoService } from './services/services-model/indirizzo.service';
 import { UserService } from './services/services-model/user.service';
+import { AttivitaService } from './services/services-model/attivita.service';
 
 import { AuthService } from './services/auth-guard/auth.service';
 import { AuthInterceptorService } from './services/auth-guard/auth-interceptor.service';
@@ -54,10 +66,21 @@ import { UserAnnuncioNuovoComponent } from './components/user-annuncio-nuovo/use
 
 // annuncio
 import { GetComponent } from './components/annuncio/get/get.component';
+import { DetailsComponent } from './components/annuncio/details/details.component';
+import { HeaderDetailsComponent } from './shared/header-details/header-details.component';
+import { MapRenderComponent } from './components/map-render/map-render.component';
+import { AdHandlerAgenziaComponent } from './components/ad-handler-agenzia/ad-handler-agenzia.component';
+import { AgenciesComponent } from './components/agencies/agencies.component';
+import { IMieiAnnunciComponent } from './components/annuncio/shared-nav-i-miei-annunci/i-miei-annunci/i-miei-annunci.component';
+import { AppuntamentiComponent } from './components/annuncio/shared-nav-i-miei-annunci/appuntamenti/appuntamenti.component';
+import { CalendarHeaderComponent } from './components/annuncio/shared-nav-i-miei-annunci/appuntamenti/calendar-header/calendar-header.component';
 
 
 
-
+import { LOCALE_ID } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeIt from '@angular/common/locales/it';
+registerLocaleData(localeIt, 'it');
 
 @NgModule({
   declarations: [
@@ -73,8 +96,16 @@ import { GetComponent } from './components/annuncio/get/get.component';
     HeaderNuovoAnnuncioComponent,
     UserAnnuncioNuovoComponent,
     GetComponent,
-    CarouselComponent
-    ],
+    CarouselComponent,
+    DetailsComponent,
+    HeaderDetailsComponent,
+    MapRenderComponent,
+    AdHandlerAgenziaComponent,
+    AgenciesComponent,
+    IMieiAnnunciComponent,
+    AppuntamentiComponent,
+    CalendarHeaderComponent,
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -100,7 +131,26 @@ import { GetComponent } from './components/annuncio/get/get.component';
     MatProgressSpinnerModule,
     MatCardModule,
     MatAutocompleteModule,
-    GoogleMapsModule
+    GoogleMapsModule,
+    MatDialogModule,
+    MatExpansionModule,
+
+    NgxMatTimepickerModule,
+    NgxMatDatetimePickerModule,
+    NgxMatNativeDateModule,
+    MatDatepickerModule,
+
+    MatNativeDateModule,
+    MatTableModule,
+    MatPaginatorModule,
+
+    NgbModalModule,
+    FlatpickrModule.forRoot(),
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory,
+    }),
+
   ],
   providers: [
     AnnuncioService,
@@ -110,11 +160,13 @@ import { GetComponent } from './components/annuncio/get/get.component';
     IndirizzoService,
     UserService,
     AuthService,
+    AttivitaService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptorService,
       multi: true
-    }
+    },
+    { provide: LOCALE_ID, useValue: 'it' }
   ],
   bootstrap: [AppComponent]
 })

@@ -9,9 +9,12 @@ import { Immobile } from '../../models/immobile';
 })
 export class ImmobileService {
 
-  private baseURL = "http://localhost:3000/properties";
+  private baseURL = "";
 
-  constructor(private httpClient: HttpClient) {}
+
+  constructor(private httpClient: HttpClient) {
+    this.baseURL = "http://"+location.hostname+":3000/properties";
+  }
 
   handleError(error: HttpErrorResponse): Observable<never> {
     let errors = "";

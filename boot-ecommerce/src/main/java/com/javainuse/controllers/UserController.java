@@ -246,9 +246,10 @@ public class UserController {
         throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
    
         user.setActive(true);
-        userRepository.save(user);
-        String message = "User created successfully";
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+        User savedUser = userRepository.save(user);
+        //String message = "User created successfully";
+        //return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+		return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
 }
 
 	@GetMapping(path = "/{id:\\d+}/one")

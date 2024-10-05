@@ -13,7 +13,15 @@ export class AuthService {
   role: string = "";
   uid: number = null;
   exp: number;
+
   private upd = new Subject<void>();
+
+  private paramsKey = 'myParams';
+  private paramsKey2 = 'myParam';
+  private paramsKey3 = 'myParam';
+
+
+
 
 
   constructor(private http: HttpClient, private httpClientService: UserService) {
@@ -43,6 +51,7 @@ export class AuthService {
 
 
   update(): Observable<void> {
+    //debugger;
     return this.upd.asObservable();
   }
 
@@ -72,6 +81,7 @@ export class AuthService {
 
 
   logout() {
+    //debugger;
     this.uid = null;
     localStorage.removeItem("token");
     this.role = "";
@@ -89,6 +99,8 @@ export class AuthService {
     user.name = name;
     user.email = email;
     user.password = password;
+    user.type = "User";
+
 
     const url = 'http://localhost:3000/users/register'; 
     const headers = { 'Content-Type': 'application/json' };
@@ -97,14 +109,50 @@ export class AuthService {
   }
 
 
-  private params: any;
+
 
   setParams(params: any) {
-    this.params = params;
+    //debugger;
+    // Salva i parametri nel localStorage come stringa JSON
+    localStorage.setItem(this.paramsKey, JSON.stringify(params));
   }
 
-  getParams() {
-    return this.params;
+  getParams(): any {
+    // Recupera i parametri dal localStorage e li converte in oggetto JavaScript
+    const paramsString = localStorage.getItem(this.paramsKey);
+    return paramsString ? JSON.parse(paramsString) : null;
   }
+
+
+  setParam(param: any) {
+    //debugger;
+    // Salva i parametri nel localStorage come stringa JSON
+    localStorage.setItem(this.paramsKey2, JSON.stringify(param));
+  }
+
+  getParam(): any {
+    // Recupera i parametri dal localStorage e li converte in oggetto JavaScript
+    const paramString = localStorage.getItem(this.paramsKey2);
+    return paramString ? JSON.parse(paramString) : null;
+  }
+
+
+
+
+
+/*
+  setP(param: any) {
+    //debugger;
+    // Salva i parametri nel localStorage come stringa JSON
+    localStorage.setItem(this.paramsKey3, JSON.stringify(param));
+  }
+
+  getP(): any {
+    // Recupera i parametri dal localStorage e li converte in oggetto JavaScript
+    const paramString = localStorage.getItem(this.paramsKey3);
+    return paramString ? JSON.parse(paramString) : null;
+  }
+ */
+
 
 }

@@ -1,0 +1,58 @@
+
+  img {
+    max-width: 100%;
+    max-height: auto;
+    flex:1;
+  }
+  
+
+/*
+
+
+//Media query per cellulari:
+@media only screen and (max-width: 535px) {
+
+  img {
+    height: calc(100vh - 80vh);
+    width: calc(100vh - 71vh);
+  }
+
+}
+
+
+//Media query per cellulari:
+@media only screen and (min-width: 535px) and (max-width: 740px) {
+
+  img {
+    height: calc(100vh - 80vh);
+    width: calc(100vh - 71vh);
+  }
+
+}
+
+
+//Media query per tablet:
+@media only screen and (min-width: 740px) and (max-width: 840px) {
+
+  img {
+    height: calc(100vh - 80vh);
+    width: calc(100vh - 71vh);
+  }
+
+}
+
+
+*/
+
+
+//Media query per cellulari:
+@media only screen and (min-width: 500px) and (max-width: 740px) {
+
+  img {
+    width: calc(100vh - 71vh);
+  }
+
+}
+
+  
+

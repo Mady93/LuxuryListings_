@@ -1,6 +1,7 @@
 package com.javainuse;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -16,6 +17,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 //import com.javainuse.embleddable.TitoloAnnuncio;
 import com.javainuse.entities.Annuncio;
@@ -47,7 +49,7 @@ import com.javainuse.repositories.ImmobileRepository;
 import com.javainuse.repositories.IndirizzoRepository;
 import com.javainuse.repositories.UserRepository;
 
-
+import java.util.Base64;
 @SpringBootApplication
 @EnableJpaAuditing
 public class EcommerceApplication implements CommandLineRunner{
@@ -207,16 +209,16 @@ public class EcommerceApplication implements CommandLineRunner{
 		Categoria c4 = new Categoria("Rustico casale");
 		c4.setActive(true);
 		
-		Categoria c5 = new Categoria("Negozio / Locale commerciale");
+		Categoria c5 = new Categoria("Negozio Locale-commerciale");
 		c5.setActive(true);
 		
-		Categoria c6 = new Categoria("Ufficio / Studio");
+		Categoria c6 = new Categoria("Ufficio Studio");
 		c6.setActive(true);
 		
-		Categoria c7 = new Categoria("Garage / Box auto");
+		Categoria c7 = new Categoria("Garage Box-auto");
 		c7.setActive(true);
 		
-		Categoria c8 = new Categoria("Villa / Viletta");
+		Categoria c8 = new Categoria("Villa Viletta");
 		c8.setActive(true);
 		
 		Categoria c9 = new Categoria("Capannone");
@@ -249,17 +251,16 @@ public class EcommerceApplication implements CommandLineRunner{
 		Categoria cat12 = catRepo.save(c12);
 		Categoria cat13 = catRepo.save(c13);
 
-
-		Indirizzo i1 = new Indirizzo("Roma" , "123" , "00100" , "Lazio" , "RM" , "Roma");
+		Indirizzo i1 = new Indirizzo("Roma" , "21" , "80053" , "Campania" , "NA" , "Castellammare di Stabia",40.699205,14.481386);
 		i1.setActive(true);
 		
-		Indirizzo i2 = new Indirizzo("Corso Italia" , "456","20100" , "Lombardia" , "MI" , "Milano");
+		Indirizzo i2 = new Indirizzo("Corso Italia" , "456","20100" , "Lombardia" , "MI" , "Milano",45.4563763,9.1848923);
 		i2.setActive(true);
 
-		Indirizzo i3 = new Indirizzo("Viale della Vittoria" , "789" , "30100" , "Veneto" , "VE" , "Venezia");
+		Indirizzo i3 = new Indirizzo("Viale della Vittoria" , "789" , "30100" , "Veneto" , "VE" , "Venezia",45.4840957,12.2285614);
 		i3.setActive(true);
 		
-		Indirizzo i4 = new Indirizzo("Roma" , "15" , "34100" , "Friuli Venezia Giulia" , "TS" , "Trieste");
+		Indirizzo i4 = new Indirizzo("Roma" , "15" , "34100" , "Friuli Venezia Giulia" , "TS" , "Trieste",45.6533835,13.7680749);
 		i4.setActive(true);
 		
 		Indirizzo ind1 = indRepo.save(i1);
@@ -287,22 +288,59 @@ public class EcommerceApplication implements CommandLineRunner{
 		User usr4 = useRepo.save(u4);
 
 
+		Immobile immobile1 = new Immobile(10, mq, 50.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile3 = new Immobile(20, mq, 1000.000, libero, ClasseEnergeticaImmob.B, true, true, ind1, NumPianoImmob.CINQUE , true, 10, "2000", 5, parzialmente, 500, false, true, false, 7, 2, NumTerrazziImmob.DUE, RiscaldamentoImmob.AUTONOMO, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.BAR_PUB, "dati catastali2 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile2 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile4 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile5 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile6 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile7 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile8 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile9 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile10 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile11 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile12 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
+		Immobile immobile13 = new Immobile(10, mq, 5000.000, libero, ClasseEnergeticaImmob.A, true, true, ind1, uno, true, 10, "2000", 5, parzialmente, 300, false, true, false, 7, 2, quatro_piu, centralizzato, true, false, true, false, false, PostoAutoImmob.SI_COPERTO, 1, 0, 0, 0, 0, UltimaAttivitaImmob.ALTRO, "dati catastali1 non ci sono", 2, 4, 0, open_space, 0, senza_pilastri, 0, 0, forte, asfaltato, 0, 0, palazzina);
 
-
-		Immobile immobile1 = new Immobile(ind1);
-		Immobile immobile2 = new Immobile(ind2);
 
 
 		immRepo.save(immobile1);
 		immRepo.save(immobile2);
+		immRepo.save(immobile3);
+		immRepo.save(immobile4);
+		immRepo.save(immobile5);
+		immRepo.save(immobile6);
+		immRepo.save(immobile7);
+		immRepo.save(immobile8);
+		immRepo.save(immobile9);
+		immRepo.save(immobile10);
+		immRepo.save(immobile11);
+		immRepo.save(immobile12);
+		immRepo.save(immobile13);
 
 
-		
 
 		 byte[] bookImage1 = loadOneImage("C:/Users/gianluca.grasso/Desktop/3ml-Informatica/LuxuryListings/logo/l.png"); 
 
-		 Annuncio ann1 = new Annuncio("Ciao","Questo è il primo annuncio",attivo,vendita,false,null,0,null,"pippo baudo","3298767865","pippo@gmail.com",bookImage1,500,u1, cat1, immobile1);
-		 Annuncio ann2 = new Annuncio(u2, cat2, immobile2);
+		 Annuncio ann1 = new Annuncio("Appartamento via Roma, Castellammare di Stabia (NA), Campania","Questo è il primo annuncio",attivo,"AFFITTO",false,null,0,null,bookImage1,500,u1, cat1, immobile1);
+		 Annuncio ann2 = new Annuncio("Appartamento via Roma, Castellammare di Stabia (NA), Campania","Questo è il secondo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile2);
+		 Annuncio ann3 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile3);
+
+
+
+		 Annuncio ann4 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile4);
+		 Annuncio ann5 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"AFFITTO",false,null,0,null,bookImage1,500,u1, cat1, immobile5);
+		 Annuncio ann6 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile6);
+		 Annuncio ann7 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"AFFITTO",false,null,0,null,bookImage1,500,u1, cat1, immobile7);
+		 Annuncio ann8 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile8);
+		 Annuncio ann9 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"AFFITTO",false,null,0,null,bookImage1,500,u1, cat1, immobile9);
+		 Annuncio ann10 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile10);
+		 Annuncio ann11 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"AFFITTO",false,null,0,null,bookImage1,500,u1, cat1, immobile11);
+		 Annuncio ann12 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"VENDITA",false,null,0,null,bookImage1,500,u1, cat1, immobile12);
+		 Annuncio ann13 = new Annuncio("Salve","Questo è il terzo annuncio",attivo,"AFFITTO",false,null,0,null,bookImage1,500,u1, cat1, immobile13);
+
+
+
 
 		/*
 		 Annuncio ann1 = new Annuncio(u1, cat1, immobile1);
@@ -311,31 +349,176 @@ public class EcommerceApplication implements CommandLineRunner{
 
 		annRepo.save(ann1);
 		annRepo.save(ann2);
+		annRepo.save(ann3);
+		annRepo.save(ann4);
+		annRepo.save(ann5);
+		annRepo.save(ann6);
+		annRepo.save(ann7);
+		annRepo.save(ann8);
+		annRepo.save(ann9);
+		annRepo.save(ann10);
+		annRepo.save(ann11);
+		annRepo.save(ann12);
+		annRepo.save(ann13);
 
 
 		Set<String> imagePaths1 = new HashSet<>();
 		imagePaths1.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento1.jpg");
 		imagePaths1.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento2.jpg");
+		imagePaths1.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento3.jpg");
 		
 		Set<String> imagePaths2 = new HashSet<>();
 		imagePaths2.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/attico_mansarda1.jpg");
 		imagePaths2.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/attico_mansarda2.jpg");
 
+		Set<String> imagePaths3 = new HashSet<>();
+		imagePaths3.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths3.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths3.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+
+		Set<String> imagePaths4 = new HashSet<>();
+		imagePaths4.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths4.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths4.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+
+		Set<String> imagePaths5 = new HashSet<>();
+		imagePaths5.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths5.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths5.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths6 = new HashSet<>();
+		imagePaths6.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths6.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths6.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths7 = new HashSet<>();
+		imagePaths7.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths7.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths7.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+
+		Set<String> imagePaths8 = new HashSet<>();
+		imagePaths8.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths8.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths8.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths9 = new HashSet<>();
+		imagePaths9.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths9.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths9.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths10 = new HashSet<>();
+		imagePaths10.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths10.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths10.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths11 = new HashSet<>();
+		imagePaths11.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths11.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths11.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths12 = new HashSet<>();
+		imagePaths12.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths12.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths12.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
+
+		Set<String> imagePaths13 = new HashSet<>();
+		imagePaths13.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento4.jpg");
+		imagePaths13.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento5.jpg");
+		imagePaths13.add("C:/Users/gianluca.grasso/Desktop/3ML/LuxuryListings/img/appartamento6.jpg");
 
 		List<Immagine> images1 = loadImagesForImmobile(imagePaths1);
 		List<Immagine> images2 = loadImagesForImmobile(imagePaths2);
+		List<Immagine> images3 = loadImagesForImmobile(imagePaths3);
+		List<Immagine> images4 = loadImagesForImmobile(imagePaths4);
+		List<Immagine> images5 = loadImagesForImmobile(imagePaths5);
+		List<Immagine> images6 = loadImagesForImmobile(imagePaths6);
+		List<Immagine> images7 = loadImagesForImmobile(imagePaths7);
+		List<Immagine> images8 = loadImagesForImmobile(imagePaths8);
+		List<Immagine> images9 = loadImagesForImmobile(imagePaths9);
+		List<Immagine> images10 = loadImagesForImmobile(imagePaths10);
+		List<Immagine> images11 = loadImagesForImmobile(imagePaths11);
+		List<Immagine> images12 = loadImagesForImmobile(imagePaths12);
+		List<Immagine> images13 = loadImagesForImmobile(imagePaths13);
 
 
-		for (Immagine x : images1)
-		{
+		for (Immagine x : images1) {
 			x.setImmobile(immobile1);
 			x.setActive(true);
 			imgRepo.save(x);
 		}
 
-		for (Immagine x : images2)
-		{
+		
+		 for (Immagine x : images2) {
 			x.setImmobile(immobile2);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+		 
+		for (Immagine x : images3) {
+			x.setImmobile(immobile3);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images4) {
+			x.setImmobile(immobile4);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images5) {
+			x.setImmobile(immobile5);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images6) {
+			x.setImmobile(immobile6);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images7) {
+			x.setImmobile(immobile7);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images8) {
+			x.setImmobile(immobile8);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images9) {
+			x.setImmobile(immobile9);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images10) {
+			x.setImmobile(immobile10);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images11) {
+			x.setImmobile(immobile11);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images12) {
+			x.setImmobile(immobile12);
+			x.setActive(true);
+			imgRepo.save(x);
+		}
+
+		for (Immagine x : images13) {
+			x.setImmobile(immobile13);
 			x.setActive(true);
 			imgRepo.save(x);
 		}
@@ -348,8 +531,53 @@ public class EcommerceApplication implements CommandLineRunner{
 		immobile2.setAnnuncio(ann2);
 		immobile2.setImmagini(images2);
 
+		immobile3.setAnnuncio(ann3);
+		immobile3.setImmagini(images3);
+
+		immobile4.setAnnuncio(ann4);
+		immobile4.setImmagini(images4);
+
+		immobile5.setAnnuncio(ann5);
+		immobile5.setImmagini(images5);
+
+		immobile6.setAnnuncio(ann6);
+		immobile6.setImmagini(images6);
+
+		immobile7.setAnnuncio(ann7);
+		immobile7.setImmagini(images7);
+
+		immobile8.setAnnuncio(ann8);
+		immobile8.setImmagini(images8);
+
+		immobile9.setAnnuncio(ann9);
+		immobile9.setImmagini(images9);
+
+
+		immobile10.setAnnuncio(ann10);
+		immobile10.setImmagini(images10);
+
+		immobile11.setAnnuncio(ann11);
+		immobile11.setImmagini(images11);
+
+		immobile12.setAnnuncio(ann12);
+		immobile12.setImmagini(images12);
+
+		immobile13.setAnnuncio(ann13);
+		immobile13.setImmagini(images13);
+
 		immRepo.save(immobile1);
 		immRepo.save(immobile2);
+		immRepo.save(immobile3);
+		immRepo.save(immobile4);
+		immRepo.save(immobile5);
+		immRepo.save(immobile6);
+		immRepo.save(immobile7);
+		immRepo.save(immobile8);
+		immRepo.save(immobile9);
+		immRepo.save(immobile10);
+		immRepo.save(immobile11);
+		immRepo.save(immobile12);
+		immRepo.save(immobile13);
 
 
 		
@@ -378,7 +606,7 @@ public class EcommerceApplication implements CommandLineRunner{
 		
 		
 	// Metodo per caricare un insieme di immagini per un determinato immobile
-	private List<Immagine> loadImagesForImmobile(Set<String> imagePaths) {
+	/*private List<Immagine> loadImagesForImmobile(Set<String> imagePaths) {
 		List<Immagine> images = new ArrayList<>();
 
 		for (String imagePath : imagePaths) {
@@ -390,7 +618,32 @@ public class EcommerceApplication implements CommandLineRunner{
 		}
 
 		return images;
-	}
+	}*/
+
+
+
+	// Metodo per caricare un insieme di immagini per un determinato immobile
+private List<Immagine> loadImagesForImmobile(Set<String> imagePaths) {
+    List<Immagine> images = new ArrayList<>();
+
+    for (String imagePath : imagePaths) {
+        byte[] imageBytes = loadOneImage(imagePath);
+        
+       // codifica Base64
+	   String firstBase64 = Base64.getEncoder().encodeToString(imageBytes);
+
+	   String secondBase64 = "data:image/jpeg;base64,"+firstBase64;
+
+	   Immagine tmp = new Immagine();
+	   tmp.setPicByte(secondBase64.getBytes());
+	   images.add(tmp);
+   }
+    return images;
+}
+
+
+
+
 	    
 	    
 	    

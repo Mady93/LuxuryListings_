@@ -34,7 +34,7 @@ Referer: https://www.immobiliare.it
 
 
 
-POST http://127.0.0.1:8080/addresses/getAddressMap
+POST http://127.0.0.1:8080/addresses/localizeAddress
 Content-Type: application/json
 
 {
@@ -44,6 +44,17 @@ Content-Type: application/json
     "region": "Lazio"
 }
 
+###
+
+
+POST http://127.0.0.1:8080/addresses/getMapByCoordinates
+Content-Type: application/json
+
+{
+    "lat": 41.46656,
+    "lon": 12.91244,
+    "zoom": 18
+}
 
 
 ###
@@ -80,3 +91,10 @@ Referer: https://www.immobiliare.it/
 GET https://maps.im-cdn.it/static?zoom=18&size=760x430&type=marker&markers=icon%3A%2Fstatic%2Fproperty-manager%2Fimages%2Fmap-marker___d6aa5b3f.png%7C41.46656%2C12.91244
 Host: maps.im-cdn.it
 Referer: https://www.immobiliare.it/
+
+
+###
+GET https://www.immobiliare.it/agenzie-immobiliari/roma/?idMZona[]=10303
+Host: www.immobiliare.it
+Referer: https://www.immobiliare.it/agenzie-immobiliari/
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/118.0

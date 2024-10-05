@@ -4,7 +4,7 @@ export class Immagine {
 
     id: number;
     picByte: string;
-    immobile: Immobile;
-    isActive: boolean;
+    immobile?: Immobile;
+    isActive?: boolean;
     
 }

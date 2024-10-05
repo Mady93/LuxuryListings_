@@ -24,6 +24,9 @@ public interface CategoriaRepository extends JpaRepository<Categoria, Long>{
 
     Optional<Categoria> findByIdByNotDeleted(@Param("categoriaId") Long categoriaId);
 
+    
+    Optional<Categoria> findIdByType(String c);
+
     long countByDeleted();
     Page<Categoria> findByDeleted(Pageable pageable);
 

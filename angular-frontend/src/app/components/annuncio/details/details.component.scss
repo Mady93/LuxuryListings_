@@ -1,0 +1,415 @@
+.top {
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+    left: calc(100% - 98%);
+
+    .a {
+        text-decoration: none;
+        border: none;
+        color: #ff4081;
+        font-size: 17px;
+    }
+
+    .a:hover {
+        border-bottom: 2px solid #ff4081;
+        transition: border-color 0.3s ease;
+    }
+}
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    //border: solid 2px red;
+    margin-top: 20px;
+
+    .child-div1 {
+        //border: solid 2px rgb(89, 255, 0);
+        flex: 1;
+        padding: 10px;
+        align-self: stretch;
+        position: relative;
+        display: flex;
+        left: calc(100% - 98%);
+
+        .int1 {
+            //border: solid 2px rgb(242, 255, 0);
+            display: flex;
+            flex-direction: row;
+            flex: 1;
+
+
+
+            .int1-1 {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+
+                
+
+                .carousel-caption {
+                    position: absolute;
+                    right: -50%;
+                    bottom: -1.75rem;
+                    left: 15%;
+                    padding-top: 1.25rem;
+                    padding-bottom: 1.25rem;
+                    color: #fff;
+                    text-align: center;
+                }
+
+
+
+            }
+
+            .int1-2 {
+                display: flex;
+                flex-direction: column;
+                padding: 2px;
+                flex: 0.5;
+                //border: solid 2px rgb(242, 255, 0);
+
+                .int1-3 {
+                    padding: 2px;
+                    display: flex;
+                    flex-direction: column;
+                    position: relative;
+                    //border: solid 2px rgb(177, 178, 152);
+                }
+
+               
+
+            }
+
+
+
+
+
+        }
+
+        
+
+
+    }
+
+
+    .child-div2 {
+        //border: solid 2px rgb(89, 255, 0);
+        flex: 0.50;
+        /* Div2 occupa il 33.33% dello spazio disponibile */
+        padding: 10px;
+        /* Aggiungi spaziatura interna se necessario */
+        align-self: stretch;
+        /* Allinea l'altezza a quella del contenitore */
+        justify-content: center;
+        /* Allinea orizzontalmente al centro */
+        align-items: center;
+        /* Allinea verticalmente al centro */
+        left: calc(100% - 98%);
+        position: relative;
+        display: flex;
+        //flex-direction: column;
+
+        form {
+            display: flex;
+            flex-direction: column;
+            
+            :host {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+              }
+        }
+
+    }
+
+}
+
+
+.bo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    //border: solid 2px red;
+    margin-top: 10px;
+
+    .child1 {
+        //border: solid 2px rgb(89, 255, 0);
+        flex: 1;
+        padding: 10px;
+        align-self: stretch;
+        position: relative;
+        display: flex;
+        left: calc(100% - 98%);
+        flex-direction: column;
+       //text-align: center;
+
+        .mp {
+            background-image: url("https://icons.iconarchive.com/icons/alecive/flatwoken/512/Apps-Google-Maps-icon.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            width: 50px;
+            height: 50px;
+            border: none;
+            text-indent: -9999px;
+            cursor: pointer;
+        }
+
+}
+
+}
+
+
+.in-titleBlock__title {
+    display: block;
+    color:#ff4081;
+  }
+
+  .in-titleBlock__link {
+    display: block;
+  }
+
+
+  .in-titleBlock .in-location {
+    display: none;
+  }
+
+  .in-location {
+    position: relative;
+    font-size: 15px;
+  }
+
+  .spos {
+    margin-top: -28px;
+    position: relative;
+    display: flex;
+    left: calc(100% - 96.2%);
+  }
+
+
+  .vertical-divider {
+    width: 1px;
+    height: 50px;
+    background-color: #00ffff;
+    margin: 0 10px;
+    box-shadow: 0px 0px 1px 1px #ff4081;
+  }
+
+
+  .pn{
+    margin-top: 3vh;
+    //left: calc(100% - 75%);
+    display: flex;
+    position: relative;
+  }
+
+  .custom-expansion-panel {
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 5%);
+  }
+  
+  .header {
+    display: flex;
+    position: relative;
+    margin-top: -1%;
+  }
+ 
+  .descr {
+    border-bottom: solid 2px #d0cdcd;
+    width: max-content;
+    display: flex;
+    position: relative;
+  }
+  
+  .content {
+    //padding: 16px;
+  }
+  
+  .action {
+    display: flex;
+    justify-content: center;
+    padding: 3vh;
+  }
+
+
+ 
+  button {
+    cursor: pointer;
+  }
+  
+ 
+  a {
+    cursor: pointer;
+  }
+
+
+  .divider1 {
+    flex: 0.4;
+    position: relative;
+    display: flex;
+    //border: solid 2px #00ffff;
+  }
+
+
+  .divider2 {
+    flex: 1;
+    position: relative;
+    display: flex;
+    top: calc(100% - 85.5%);
+    //border: solid 2px green;
+    height: fit-content;
+    flex-direction: column;
+  }
+
+  .divider3 {
+    flex: 1;
+    position: relative;
+    display: flex;
+    top: calc(100% - 67.5%);
+    //border: solid 2px green;
+    height: fit-content;
+    flex-direction: column;
+  }
+  
+
+  .divider4 {
+    flex: 1;
+    position: relative;
+    display: flex;
+    top: calc(100% - 57.5%);
+    //border: solid 2px green;
+    height: fit-content;
+    flex-direction: column;
+  }
+
+  .divider5 {
+   // flex: 1;
+    position: relative;
+    display: flex;
+    //border: solid 2px #dcb700;
+    
+  }
+
+  .pn2 {
+    margin-top: 3vh;
+    position: relative;
+    //display: flex;
+  }
+
+  app-map-render {
+    display: flex;
+    text-align: center;
+    position: relative;
+    left: calc(100% - 75%);
+   
+  }
+
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    
+    :host {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+  }
+  
+
+.fm {
+  width: 70%;
+  text-align: center;
+}
+
+.fm2 {
+  width: 50%;
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Stili per la modale stessa */
+.mat-dialog-content {
+  padding: 1em;
+  width: 60vw;
+  max-width: 50em;
+}
+
+.appointment-dialog {
+  border: 2px solid #ff4081;
+  color: #ff4081;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+}
+
+.info-dialog {
+  background-color: #ff4081;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+
+}
+
+/* Stili per i pulsanti all'interno della modale */
+.mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* Stili per il pulsante di chiusura */
+.mat-dialog-actions button.close-button {
+  background-color: #ccc; /* Sfondo grigio */
+  color: #fff; /* Testo bianco */
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+
+.custom-dialog-content
+{
+}
+
+.mat-mdc-radio-button {
+  position: relative!important;
+  display: flex!important;
+  flex-direction: column!important;
+}

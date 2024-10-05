@@ -11,6 +11,8 @@ export class RoleGuardService implements CanActivate {
   constructor(private router: Router, private authService: AuthService) { }
 
   resources: any = {
+
+    "user/annuncio/nuovo": ["User","Admin"],
    /*
     "/admin/users": ["Admin"],
     "/admin/books": ["Admin"],
@@ -23,23 +25,33 @@ export class RoleGuardService implements CanActivate {
   
   }
 
-  canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+  /*canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+
+    debugger;
 
     let uRole = this.authService.role;
     let path = next.url.join('/');
-
-    let a = path.indexOf("/");
-
-    if (a >= 0) {
-      path = path.substring(0, a);
-    }
-
-    path = "/" + path;
 
     let reqRole = this.resources[path];
 
     return (reqRole == null || reqRole.includes(uRole));
 
+  }*/
+
+
+  canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+    let uRole = this.authService.role;
+    let path = next.url.join('/');
+    let reqRole = this.resources[path];
+
+    if (reqRole == null || reqRole.includes(uRole)) {
+      // L'utente ha i permessi necessari, quindi può accedere alla rotta
+      return true;
+    } else {
+      // L'utente non ha i permessi necessari, reindirizzalo a /login
+      this.router.navigate(['/login']);
+      return false; // Oppure true se si desidera consentire l'accesso a /login
+    }
   }
 
 }

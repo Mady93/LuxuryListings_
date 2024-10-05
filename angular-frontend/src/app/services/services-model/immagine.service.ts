@@ -9,9 +9,12 @@ import { Immagine } from '../../models/immagine';
 })
 export class ImmagineService {
 
-  private baseURL = "http://localhost:3000/images"; 
+  private baseURL = ""
 
-  constructor(private httpClient: HttpClient) {}
+  
+  constructor(private httpClient: HttpClient) {
+    this.baseURL = "http://"+location.hostname+":3000/images";
+  }
 
   handleError(error: HttpErrorResponse): Observable<never> {
     let errors = "";
@@ -71,23 +74,34 @@ export class ImmagineService {
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 
-  addImage(newImmagines: Immagine[], immobileId: number, files: any[]): Observable<Immagine> {
-    const formData = new FormData();
-
-    for (let file of files) {
-      formData.append("files", file, file.name);
-    }
-
-    return this.httpClient
-      .post<Immagine>(`${this.baseURL}/${immobileId}/add`, formData)
-      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
-  }
-
   getImage(id: number): Observable<Immagine> {
     return this.httpClient
       .get<Immagine>(`${this.baseURL}/${id}/one`)
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
+
+
+
+
+  addImage(newImmagines: Immagine[], immobileId: number): Observable<void> {
+    const formData = new FormData();
+
+    for (let img of newImmagines) {
+      img.isActive = true;
+
+      let k = img.picByte.indexOf(";");
+      let mime = img.picByte.substring(5,k);
+
+      let blob = new Blob([img.picByte], { type: mime });
+      formData.append("files", blob, ""+img.id);
+    }
+
+    let url = this.baseURL+"/"+immobileId+"/add";
+    return this.httpClient.post<void>(url, formData)
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+
+  }
+
 
 
 

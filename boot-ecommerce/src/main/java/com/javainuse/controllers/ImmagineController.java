@@ -3,7 +3,9 @@ package com.javainuse.controllers;
 import java.io.IOException;
 import java.nio.file.AccessDeniedException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -148,18 +150,30 @@ public class ImmagineController {
                 () -> new ResourceNotFoundException("Unable to asign the image. The property resource with ID: "
                         + immId + " was not found in the database"));
         
+        List<Long> ids = new ArrayList<>();
+        
         for (MultipartFile file : files) {
             Immagine img = new Immagine(file.getBytes(), imm);
             img.setActive(true);
             immagineRepository.save(img);
+            ids.add(img.getId());
 
             imm.addImmagine(img);
         }
 
         immobileRepository.save(imm);
         
-        String message = "Image uploaded successfully";
-		return ResponseEntity.status(HttpStatus.OK).body(new ApiResponse(HttpStatus.OK.value(), message));
+        /*
+         String message = "Image uploaded successfully";
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("status", HttpStatus.OK.value());
+        response.put("message", message);
+        response.put("ids", ids);
+         */
+
+		//return ResponseEntity.status(HttpStatus.OK).body(new ApiResponse(HttpStatus.OK.value(), message));
+        return ResponseEntity.status(HttpStatus.OK).body(ids);
 	}
 
 

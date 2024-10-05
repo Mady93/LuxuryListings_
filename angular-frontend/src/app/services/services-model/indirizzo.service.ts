@@ -8,10 +8,11 @@ import { Indirizzo } from '../../models/indirizzo';
   providedIn: 'root',
 })
 export class IndirizzoService {
-  private baseURL = 'http://localhost:3000/addresses';
-  private baseUrl = 'http://localhost:8080/addresses';
+  private baseURL = ""; 
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient) {
+    this.baseURL = "http://"+location.hostname+":3000/addresses";
+  }
 
   handleError(error: HttpErrorResponse): Observable<never> {
     let errors = '';
@@ -98,18 +99,20 @@ export class IndirizzoService {
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 
+
+
+
+
+
+
+  
   autocompleteCityName(cn: string): Observable<any[]> {
     return this.httpClient
-      .get<any[]>(`${this.baseUrl}/autocompleteCityName/${cn}`)
+      .get<any[]>(`${this.baseURL}/autocompleteCityName/${cn}`)
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 
-  checkAddress(
-    road: string,
-    num: string,
-    city: string,
-    region: string
-  ): Observable<any> {
+  localizeAddress(road: string,num: string,city: string,region: string): Observable<any> {
     let body = {
       road: road,
       num: num,
@@ -118,7 +121,15 @@ export class IndirizzoService {
     };
 
     return this.httpClient
-      .post<any>(`${this.baseUrl}/getAddressMap`, JSON.stringify(body))
+      .post<any>(`${this.baseURL}/localizeAddress`, JSON.stringify(body))
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+  }
+
+  getMap(lat: Number, lon: Number, zoom: Number) {
+    let body = { lat, lon, zoom };
+
+    return this.httpClient
+      .post<any>(`${this.baseURL}/getMapByCoordinates`, JSON.stringify(body))
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 }

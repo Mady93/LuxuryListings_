@@ -8,9 +8,11 @@ import { Annuncio } from '../../models/annuncio';
   providedIn: 'root',
 })
 export class AnnuncioService {
-  private baseURL = 'http://localhost:3000/advertisements';
+    private baseURL = ""; 
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient) {
+    this.baseURL = "http://"+location.hostname+":3000/advertisements";
+  }
 
   handleError(error: HttpErrorResponse): Observable<never> {
     let errors = '';
@@ -115,8 +117,54 @@ export class AnnuncioService {
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 
+  /*
   getAnnunciByIndirizzo(stringa: string, categoria: string): Observable<Annuncio[]> {
     const url = `${this.baseURL}/getByIndirizzo?stringa=${stringa}&categoria=${categoria}`;
+    return this.httpClient
+      .get<Annuncio[]>(url)
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+  }
+  */
+
+
+/*  getAnnunciByIndirizzo(stringa: string, categoria: string, page: number, size: number): Observable<Annuncio[]> {
+    let cat = categoria.replace(' ', '_');
+    const url = `${this.baseURL}/getAnnunciByIndirizzo?stringa=${stringa}&categoria=${cat}&page=${page-1}&size=${size}`;
+    return this.httpClient
+      .get<Annuncio[]>(url)
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+  } */
+  
+
+
+  
+  getAnnunciByIndirizzoAndTipo(stringa: string, categoria: string, tipo: string, page: number, size: number): Observable<Annuncio[]> {
+    //let cat = categoria.replace(' ', '_');
+    //debugger;
+    const url = `${this.baseURL}/getAnnunciBytipo?stringa=${stringa}&categoria=${categoria}&tipo=${tipo}&page=${page-1}&size=${size}`;
+    return this.httpClient
+      .get<Annuncio[]>(url)
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+  }
+
+
+
+
+  getAgencies(zoneId: string): Observable<Annuncio[]> {
+    const url = `${this.baseURL}/getAgencies?zoneId=${zoneId}`;
+    return this.httpClient
+      .get<Annuncio[]>(url)
+      .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
+  }
+
+
+  /*getGeocodingInfo(locationName: string) {
+    const apiUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${locationName}`;
+    return this.httpClient.get(apiUrl);
+  } */
+
+  getAnnunciByUserId(userId:number, page: number, size: number): Observable<Annuncio[]> {
+    const url = `${this.baseURL}/getAnnunciByUserId?userId=${userId}&page=${page-1}&size=${size}`;
     return this.httpClient
       .get<Annuncio[]>(url)
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));

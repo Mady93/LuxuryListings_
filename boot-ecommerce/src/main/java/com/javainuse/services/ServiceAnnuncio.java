@@ -1,6 +1,7 @@
 package com.javainuse.services;
 
 import java.nio.file.AccessDeniedException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -9,17 +10,22 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Pageable;
 
 import com.javainuse.entities.Annuncio;
 import com.javainuse.entities.Categoria;
 import com.javainuse.entities.Immobile;
 import com.javainuse.entities.Indirizzo;
-import com.javainuse.enums.TipoAnnunci;
+
 import com.javainuse.exceptions.ResourceNotFoundException;
 import com.javainuse.repositories.AnnuncioRepository;
 import com.javainuse.repositories.ImmobileRepository;
+
+
 
 @Service
 public class ServiceAnnuncio {
@@ -50,6 +56,12 @@ public class ServiceAnnuncio {
     }
 
  */
+
+
+  public Annuncio creaRinnovataIl(Annuncio annuncio) {
+        annuncio.setRinnovo(new Timestamp(System.currentTimeMillis()));
+        return annuncio;
+    }
 
  @Transactional
     public void deleteAdvertisement(Long annuncioId) throws ResourceNotFoundException, IllegalArgumentException, AccessDeniedException {
@@ -100,7 +112,7 @@ public class ServiceAnnuncio {
 
 
 
-    @Transactional(readOnly = true)
+   /*  @Transactional(readOnly = true)
     public List<Annuncio> getAnnunciByProvinciaRegioneCitta(String stringa, String categoria) throws ResourceNotFoundException, IllegalArgumentException {
         List<Annuncio> annunci = new ArrayList<>();
     
@@ -137,6 +149,137 @@ public class ServiceAnnuncio {
         return annunci;
     }
     
+*/
+
+
+
+@Transactional(readOnly = true)
+public Page<Annuncio> getAnnunciByProvinciaRegioneCittaPaginated(String stringa, String cat, Pageable pageable) throws ResourceNotFoundException, IllegalArgumentException {
+    
+
+    List<Annuncio> annunci = new ArrayList<>();
+    
+    List<Annuncio> allAnnunci = annuncioRepository.findAll();
+
+    long totalAnnunci = 0;
+
+    for (Annuncio annuncio : allAnnunci) {
+        Categoria categ = annuncio.getCategoria();
+
+        if (categ != null && categ.getType().equalsIgnoreCase(cat)) { 
+            Immobile immobile = annuncio.getImmobile();
+
+            if (immobile != null) {
+                Indirizzo indirizzo = immobile.getIndirizzo();
+
+                if (indirizzo != null) {
+                    String provincia = indirizzo.getProvincia();
+                    String regione = indirizzo.getRegione();
+                    String citta = indirizzo.getCitta();
+
+                    if (provincia.equalsIgnoreCase(stringa) || regione.equalsIgnoreCase(stringa) || citta.equalsIgnoreCase(stringa)) {
+                        annunci.add(annuncio);
+                    }
+                }
+            }
+        }
+        
+    }
+
+    totalAnnunci = annunci.size();
+
+    int start = (int) pageable.getOffset();
+    int end = Math.min((start + pageable.getPageSize()), annunci.size());
+    
+    List<Annuncio> paginatedAnnunci = annunci.subList(start, end);
+    
+    return new PageImpl<>(paginatedAnnunci, pageable, totalAnnunci);
+}
+
+
+
+
+
+
+@Transactional(readOnly = true)
+public Page<Annuncio> getAnnunciByProvinciaRegioneCittaTipoPaginated(String stringa, String cat, String tipo,
+        Pageable pageable) throws ResourceNotFoundException, IllegalArgumentException {
+
+    List<Annuncio> annunci = new ArrayList<>();
+
+    List<Annuncio> allAnnunci = annuncioRepository.findAll();
+
+    long totalAnnunci = 0;
+
+    for (Annuncio annuncio : allAnnunci) {
+
+        String ann = annuncio.getType();
+
+        if (ann.equalsIgnoreCase(tipo)) {
+
+            Categoria categ = annuncio.getCategoria();
+
+            if (categ != null && categ.getType().equalsIgnoreCase(cat)) {
+                Immobile immobile = annuncio.getImmobile();
+
+                if (immobile != null) {
+                    Indirizzo indirizzo = immobile.getIndirizzo();
+
+                    if (indirizzo != null) {
+                        String provincia = indirizzo.getProvincia();
+                        String regione = indirizzo.getRegione();
+                        String citta = indirizzo.getCitta();
+
+                        if (provincia.equalsIgnoreCase(stringa) || regione.equalsIgnoreCase(stringa)
+                                || citta.equalsIgnoreCase(stringa)) {
+                            annunci.add(annuncio);
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+    totalAnnunci = annunci.size();
+
+    int start = (int) pageable.getOffset();
+    int end = Math.min((start + pageable.getPageSize()), annunci.size());
+
+    List<Annuncio> paginatedAnnunci = annunci.subList(start, end);
+
+    return new PageImpl<>(paginatedAnnunci, pageable, totalAnnunci);
+}
+
+
+
+@Transactional(readOnly = true)
+public Page<Annuncio> getAnnunciByUserIdPaginated(Long userId, Pageable pageable) throws ResourceNotFoundException, IllegalArgumentException {
+    List<Annuncio> allAnnunci = annuncioRepository.findByCreato_da(userId);
+
+         long totalAnnunci = 0;
+
+    if (allAnnunci.isEmpty()) {
+       
+        throw new ResourceNotFoundException(
+                    "Unable to retrieve the page. No advertisements resource was found in the database for user with ID: "+userId);
+    }
+
+    totalAnnunci = allAnnunci.size();
+
+    int start = (int) pageable.getOffset();
+    int end = Math.min((start + pageable.getPageSize()), allAnnunci.size());
+
+    List<Annuncio> paginatedAnnunci = allAnnunci.subList(start, end);
+
+    return new PageImpl<>(paginatedAnnunci, pageable, totalAnnunci);
+}
+
+
+
+
+
+
 
 
 }

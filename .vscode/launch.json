@@ -1,30 +1,37 @@
 {
-    "configurations": [
-
-        {
-            "type": "java",
-            "name": "Spring Boot-EcommerceApplication<boot-ecommerce>",
-            "request": "launch",
-            "cwd": "${workspaceFolder}",
-            "mainClass": "com.javainuse.EcommerceApplication",
-            "projectName": "boot-ecommerce",
-            "args": "",
-            "envFile": "${workspaceFolder}/.env"
-        },
-        {
-            "type": "firefox",
-            "request": "launch",
-            "reAttach": true,
-            "name": "Launch localhost (ff)",
-            "url": "http://localhost:4200",
-            "webRoot": "${workspaceFolder}"
-          },
-          {
-            "type": "msedge",
-            "request": "launch",
-            "name": "Launch Edge (Frontend App)",
-            "url": "http://localhost:4200",
-            "webRoot": "${workspaceFolder}"
-          }
-    ]
+  "configurations": [
+    {
+      "name": "mail server",
+      "type": "python",
+      "request": "launch",
+      "program": "servEmail/server.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-EcommerceApplication<boot-ecommerce>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.javainuse.EcommerceApplication",
+      "projectName": "boot-ecommerce",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "firefox",
+      "request": "launch",
+      "reAttach": true,
+      "name": "Launch localhost (ff)",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "msedge",
+      "request": "launch",
+      "name": "Launch Edge (Frontend App)",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}"
+    },
+  ]
 }

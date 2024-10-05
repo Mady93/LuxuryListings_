@@ -9,9 +9,11 @@ import { User } from '../../models/user';
 })
 export class UserService {
 
-  private baseURL = "http://localhost:3000/users";
+  private baseURL = "";
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient) {
+    this.baseURL = "http://"+location.hostname+":3000/users";
+  }
 
   handleError(error: HttpErrorResponse): Observable<never> {
     let errors = "";
@@ -37,6 +39,7 @@ export class UserService {
   }
 
 
+/*
   setRole(uid: number, role: string): Observable<User> {
     let body = { uid: uid, role: role };
     const headers = { "Content-Type": "application/json" };
@@ -45,6 +48,7 @@ export class UserService {
       .post<User>(`${this.baseURL}/setRole`, body, { headers: headers })
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
+*/
 
   countUsers(): Observable<number> {
     return this.httpClient
@@ -70,6 +74,7 @@ export class UserService {
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
 
+/*
   addUser(newUser: User): Observable<User> {
     const headers = { "Content-Type": "application/json" };
     const body = JSON.stringify(newUser);
@@ -77,6 +82,7 @@ export class UserService {
       .post<User>(`${this.baseURL}/add`, body, { headers: headers })
       .pipe(catchError((err: HttpErrorResponse) => this.handleError(err)));
   }
+*/
 
   getUser(id: number): Observable<User> {
     return this.httpClient

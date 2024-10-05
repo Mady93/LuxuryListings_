@@ -117,10 +117,13 @@ public class IndirizzoController {
 			throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
 
 		indirizzo.setActive(true);
-		indirizzoRepository.save(indirizzo);
+		Indirizzo savedIndirizzo = indirizzoRepository.save(indirizzo);
 
-		String message = "Address created successfully";
-		return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+		//String message = "Address created successfully";
+		//return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(savedIndirizzo);
+
 
 	}
 
@@ -146,7 +149,7 @@ public class IndirizzoController {
 			Indirizzo existing = optional.get();
 
 			existing.setVia(indirizzo.getVia());
-			existing.setNumero_civico(indirizzo.getNumero_civico());
+			existing.setCivico(indirizzo.getCivico());
 			existing.setProvincia(indirizzo.getProvincia());
 			existing.setRegione(indirizzo.getRegione());
 			existing.setCap(indirizzo.getCap());
@@ -211,9 +214,9 @@ public class IndirizzoController {
 
 	}
 
-	@PostMapping(path = "/getAddressMap")
-	public ResponseEntity<String> getAddressMap(@RequestBody String body) throws IllegalArgumentException,
-			RuntimeException, JsonMappingException, JsonProcessingException, UnsupportedEncodingException {
+
+	@PostMapping(path = "/localizeAddress")
+	public ResponseEntity<String> localizeAddress(@RequestBody String body) throws IllegalArgumentException, RuntimeException, JsonMappingException, JsonProcessingException, UnsupportedEncodingException {
 
 		ObjectMapper om = new ObjectMapper();
 		Map<String, Object> jsonMap = om.readValue(body, Map.class);
@@ -239,9 +242,8 @@ public class IndirizzoController {
 		ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.GET, requestEntity, String.class);
 		String responseBody = response.getBody();
 
-		// return ResponseEntity.status(HttpStatus.OK).body(responseBody);
 
-		// Lettura del JSON come JsonNode
+
 		JsonNode jsonNode = om.readTree(responseBody);
 
 		String cap = "";
@@ -257,10 +259,37 @@ public class IndirizzoController {
 		String lat = jsonNode.get("lat").asText();
 		String lon = jsonNode.get("lng").asText();
 
-		url = "https://maps.im-cdn.it/static?zoom=18&size=760x430&type=marker&markers=icon%3A%2Fstatic%2Fproperty-manager%2Fimages%2Fmap-marker___d6aa5b3f.png%7C"
-				+ lat + "%2C" + lon;
+		Map<String, Object> jsonResponse = new HashMap<>();
+		jsonResponse.put("cap", cap);
+		jsonResponse.put("lat", lat);
+		jsonResponse.put("lon", lon);
 
-		headers.clear();
+		responseBody = om.writeValueAsString(jsonResponse);
+		return ResponseEntity.status(HttpStatus.OK).body(responseBody);
+
+
+	}
+
+
+
+	@PostMapping(path = "/getMapByCoordinates")
+	public ResponseEntity<String> getAddressMap(@RequestBody String body) throws IllegalArgumentException,
+			RuntimeException, JsonMappingException, JsonProcessingException, UnsupportedEncodingException {
+
+		ObjectMapper om = new ObjectMapper();
+		Map<String, Object> jsonMap = om.readValue(body, Map.class);
+
+		String lat = jsonMap.get("lat").toString();
+		String lon = jsonMap.get("lon").toString();
+		String zoom = jsonMap.get("zoom").toString();
+
+
+		String url = "https://maps.im-cdn.it/static?zoom=" + zoom + "&size=760x430&type=marker&markers=icon%3A%2Fstatic%2Fproperty-manager%2Fimages%2Fmap-marker___d6aa5b3f.png%7C" + lat + "%2C" + lon;
+
+
+		RestTemplate restTemplate = new RestTemplate();
+		HttpHeaders headers = new HttpHeaders();
+		HttpEntity<String> requestEntity = new HttpEntity<>(headers);
 		headers.add("Host", "maps.im-cdn.it");
 		headers.add("Referer", "https://www.immobiliare.it/");
 		requestEntity = new HttpEntity<>(headers);
@@ -270,9 +299,8 @@ public class IndirizzoController {
 
 		Map<String, Object> jsonResponse = new HashMap<>();
 		jsonResponse.put("img", mapImage);
-		jsonResponse.put("cap", cap);
 
-		responseBody = om.writeValueAsString(jsonResponse);
+		String responseBody = om.writeValueAsString(jsonResponse);
 		return ResponseEntity.status(HttpStatus.OK).body(responseBody);
 
 	}

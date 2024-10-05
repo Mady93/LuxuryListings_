@@ -16,7 +16,7 @@ GET http://127.0.0.1:8080/advertisements/getDeleted?page=0&size=15
 
 ###
 
-GET http://127.0.0.1:8080/advertisements/2/one
+GET http://127.0.0.1:8080/advertisements/1/one
 
 ###
 
@@ -27,5 +27,25 @@ DELETE http://127.0.0.1:8080/advertisements/2/delete
 DELETE http://127.0.0.1:8080/advertisements/deleteAll
 
 ###
-GET http://localhost:8080/advertisements/getByIndirizzo?stringa=Lazio
+GET http://localhost:8080/advertisements/getByIndirizzo?stringa=Lazio&categoria=aaa
+
+###
+GET http://localhost:8080/advertisements/getAnnunciByIndirizzo?stringa=NA&categoria=Appartamento&page=0&size=5
+
+###
+
+GET http://localhost:3000/advertisements/getAnnunciByIndirizzo?stringa=na&categoria=Appartamento&page=0&size=15
+
+
+###
+
+
+GET http://localhost:8080/advertisements/getAgencies?zoneId=10303
+
+###
+
+
+GET http://localhost:8080/advertisements/getAnnunciByUserId?userId=1&page=0&size=3
+
+###
 

@@ -408,3 +408,170 @@ export class AdHandlerComponent implements OnInit{
     return field || { title: controlName }; // If field is not found, use the controlName as title
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+    for (let key of Object.keys(this.forms)) {
+      let form = this.forms[key];
+
+      form.value
+
+    }
+    */
+
+   
+    
+    debugger;
+
+    let addressJson = this.forms['address'].value;
+    addressJson.address.cap = this.cap;
+    addressJson.address.isActive = true;
+    addressJson.address.latitudine = this.lat;
+    addressJson.address.longitudine = this.lon;
+    console.log(addressJson);
+
+
+
+
+
+
+
+    let immobileJson = this.forms['characteristics'].value;
+
+    if (this.categoria === 'Appartamento') {
+      let immobileAppartamentoJson = immobileJson.characteristics.Appartamento;
+      const appartamentoKeys = Object.keys(immobileAppartamentoJson);
+      
+      // Iterate over all keys in the "Appartamento" object
+      for (const key of appartamentoKeys) {
+        immobileJson.characteristics[key] = immobileAppartamentoJson[key];
+      }
+      
+      // Remove the "Appartamento" object
+      delete immobileJson.characteristics.Appartamento;
+      
+      // Update the value of the FormControl
+      this.forms['characteristics'].setValue(immobileJson);
+    }
+    
+
+
+
+   /*
+    let immJson: any;
+
+    if(this.categoria === 'Appartamento'){
+       immJson = this.forms['apartment'].value;
+      immobileJson.advertisement.appartment = immJson;
+      console.log('Dati dell\'Appartamento:', immobileJson.advertisement.appartment);
+   
+    } else if(this.categoria === 'Attico mansarda'){
+      immJson = this.forms['attic'].value;
+      immobileJson.advertisement.attic = immJson;
+      console.log('Dati dell\'Attico mansarda:', immobileJson.advertisement.attic);
+    
+    } else if(this.categoria === 'Casa indipendente'){
+      immJson = this.forms['indipendentHouse'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati della\'Casa indipendente:', immobileJson.advertisement.indipendentHouse);
+    
+    } else if(this.categoria === 'Rustico casale'){
+      immJson = this.forms['ruralHouse'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Rustico casale:', immobileJson.advertisement.ruralHouse);
+   
+    } else if(this.categoria === 'Negozio / Locale commerciale'){
+      immJson = this.forms['commercial'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Negozio / Locale commerciale:', immobileJson.advertisement.commercial);
+    
+    } else if(this.categoria === 'Ufficio / Studio'){
+      immJson = this.forms['office'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Ufficio / Studio:', immobileJson.advertisement.office);
+    
+    } else if(this.categoria === 'Garage / Box auto'){
+      immJson = this.forms['garage'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Garage / Box auto:', immobileJson.advertisement.garage);
+   
+    } else if(this.categoria === 'Villa / Viletta'){
+      immJson = this.forms['villa'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati della\'Villa / Viletta:', immobileJson.advertisement.villa);
+    
+    } else if(this.categoria === 'Capannone'){
+      immJson = this.forms['shed'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Capannone:', immobileJson.advertisement.shed);
+    
+    } else if(this.categoria === 'Loft'){
+      immJson = this.forms['loft'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Loft:', immobileJson.advertisement.loft);
+    
+    } else if(this.categoria === 'Magazzino'){
+      immJson = this.forms['warehouse'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Magazzino:', immobileJson.advertisement.warehouse);
+    
+    } else if(this.categoria === 'Terreno agricolo'){
+      immJson = this.forms['farmland'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Terreno agricolo:', immobileJson.advertisement.farmland);
+   
+    } else if(this.categoria === 'Terreno edificabile'){
+      immJson = this.forms['buildableLand'].value;
+      immobileJson.advertisement.indipendentHouse = immJson;
+      console.log('Dati dell\'Terreno edificabile:', immobileJson.advertisement.buildableLand);
+    }
+   */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -55,7 +55,7 @@
 
         <br>
 
-        <button class="c" mat-raised-button [routerLink]="['/user/annuncio/nuovo']">PUBBLICA ANNUNCIO</button>
+        <button class="c" mat-raised-button (click)="manda()">PUBBLICA ANNUNCIO</button>
 
         <br>
         <br>
@@ -87,7 +87,7 @@
 
         <br>
 
-        <button style="background-color: #ff4081;" mat-raised-button [routerLink]="['/*']" color="warn">PUBBLICA CON AGENZIA</button>
+        <button style="background-color: #ff4081;" mat-raised-button (click)="send()" color="warn">PUBBLICA CON AGENZIA</button>
 
         <br>
         <br>

@@ -1,0 +1,63 @@
+<app-header></app-header>
+
+<div *ngIf="agencies" class="cont">
+
+    <div>
+        <form novalidate [formGroup]="form">
+            <input formControlName="stringa" [(ngModel)]="stringa" type="search" placeholder="Inserisci provincia, regione o citta" style="outline: none;" (keyup.enter)="cerca()">
+          </form>
+    </div>
+
+   <div *ngFor ="let a of agencies; let i = index;" class="centro" >
+
+
+    
+
+  <div class="div1">
+   
+      
+   
+
+    <div class="dvv">
+
+
+      <div class="int1">
+
+        <div class="immagine">
+            <img [src]="a.img" >
+        </div>
+           
+          
+
+          </div>
+
+           
+         <div class="int2">
+  
+           <div class="int2-1">
+            <a href="{{a.link}}" style="color: #ff4081; font-size: 20px; font-weight: bolder; text-decoration: none;">{{a.title}}</a>
+            <div style="margin-top: 1%;">
+                <h4>{{a.address | uppercase}}</h4>
+                <p>{{a.desc}}</p>
+            </div>
+           </div>
+        </div>
+
+
+
+
+          </div> 
+            
+
+
+         </div> 
+
+          
+  
+
+  
+       
+      
+
+</div>
+</div>

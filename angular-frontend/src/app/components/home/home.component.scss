@@ -6,6 +6,7 @@
 
 .one {
     text-align: center;
+    margin-top: 3%;
   }
   
 
@@ -29,9 +30,14 @@
 mat-select {
   height: 40px; 
   font-size: 17px; 
-  background-color: #ff4081; 
   border-radius: 10px 0px 10px 0px!important;
   text-align: center;
+}
+
+
+.mat-mdc-option {
+  color: #ff4081!important;
+  
 }
 
 
@@ -39,6 +45,15 @@ option {
   font-size: 15px;
   box-shadow: 0px 0px 5px 1px #00ffff;
 }
+
+
+.custom-select .mat-option {
+  min-width: unset !important;
+  width: auto !important;
+}
+
+
+
 
 
 
@@ -192,8 +207,10 @@ input {
 .contenuto {
   display: flex;
   align-items: center;
-  border-top: solid 1px #e9f189;
-  border-bottom: solid 1px #00ffff;
+  //border-top: solid 1px #e9f189;
+  //border-bottom: solid 1px #00ffff;
+  border-top: solid 1px #ff4081;
+  border-bottom: solid 1px #ff4081;
   margin: 0 auto;
   width: 50%;
   height: 40px;
@@ -205,14 +222,16 @@ input {
 .vertical-divider {
   width: 1px;
   height: 30px;
-  background-color: #00ffff;
+  //background-color: #00ffff;
+  background-color: #ff4081;
   margin: 0 10px;
   box-shadow: 0px 0px 1px 1px #e9f189;
 }
 
 
 .bt {
-  height: 37px;
+  //height: 37px;
+  height: 40px;
   text-align: center;
   border-radius: 10px 0px 10px 0px;
   background-color: #245757;
@@ -229,8 +248,10 @@ input {
 input {
   width: 55%; 
   height: 40px;
-  border-top: solid 1px #e9f189;
-  border-bottom: solid 1px #00ffff;
+ /* border-top: solid 1px #e9f189;
+  border-bottom: solid 1px #00ffff;*/
+  border-top: solid 1px #ff4081;
+  border-bottom: solid 1px #ff4081;
   border-left: none;
   border-right: none;
 }
@@ -239,3 +260,5 @@ select:hover {
   box-shadow: 0px 0px 5px 1px #00ffff !important;
 
 }
+
+

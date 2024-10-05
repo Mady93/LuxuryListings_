@@ -47,8 +47,8 @@ public class Indirizzo {
 	
 	@NotNull(message = "Street number cannot be null")
 	@Pattern(regexp = "^.{1,4}$", message = "Street number must be between 1 and 4 characters")
-	@Column(name = "numero_civico")
-	private String numero_civico;
+	@Column(name = "civico")
+	private String civico;
 	
 	@NotNull(message = "Province cannot be null")
 	@Pattern(regexp = "^[A-Z]{2}$", message = "Province format not valid")
@@ -69,17 +69,25 @@ public class Indirizzo {
 	@Pattern(regexp = "^[A-Za-zà-ù][A-Za-zà-ù.\\s]*$", message = "City format not valid")
 	@Column(name = "citta")
 	private String citta;
+
+	@Column(name = "latitudine")
+	private double latitudine;
+
+	@Column(name = "longitudine")
+	private double longitudine;
 	
 	@Column(name = "isActive")
 	private boolean isActive;
 	
-	public Indirizzo(String via, String numero_civico,String cap,String regione, String provincia, String citta) {
+	public Indirizzo(String via, String civico,String cap,String regione, String provincia, String citta,double latitudine,double longitudine) {
     	this.via = via;
-    	this.numero_civico = numero_civico;
+    	this.civico = civico;
     	this.cap = cap;
     	this.regione = regione;
     	this.provincia = provincia;
     	this.citta = citta;
+		this.longitudine = longitudine;
+		this.latitudine = latitudine;
     	this.isActive = true;
     }
 	

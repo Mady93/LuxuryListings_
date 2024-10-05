@@ -122,24 +122,16 @@
     .dropdown-menu.show {
       font-family: 'Arial', sans-serif;
       //background: linear-gradient(90deg, #245757, rgb(232, 239, 160),white, #b4f8f8, #245757);
-      background: linear-gradient(90deg, #ff4081, #f7ccdb,#f7ccdb, #f7ccdb, #ff4081);
+      //background: linear-gradient(90deg, #ff4081, #f7ccdb,#f7ccdb, #f7ccdb, #ff4081);
       border-radius: 10px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
   }
   
   .dropdown-menu.show:hover {
-    box-shadow: 0px 0px 5px 1px #00ffff;
+    box-shadow: 0px 0px 5px 1px #ff4081;
   }
   
-  
-  
-  
-  
-  
-  
-  
-    
-   
+  /*
       .dropdown-toggle {
       //color: #00ffff!important;
       color: rgb(211, 178, 201)!important;
@@ -147,13 +139,11 @@
 
     .dropdown-toggle:hover {
       color: #ffffff!important;
-    }
-  
+    }*/
+
+
   
     @media (max-width: 550px) {
-  
-  
-    
   
       .navbar-toggler {
         display: block;
@@ -246,19 +236,18 @@
   }
     
   
-  .stile {
-    border-radius: 10px 10px 0 0;
-    display: flex;
-    flex-direction: row;
-    //background-color: #245757!important;
-    background-color: #ff4081!important;
-    height: 50px!important;
-    text-align: center;
-    margin-top: -9px;
-    color: white!important;
-    border-top: 2px solid #00ffff;
-    border-bottom: 2px solid #00ffff;
-  }
+ .stile {
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  flex-direction: row;
+ // background-color: #ff4081!important;
+  height: 50px!important;
+  text-align: center;
+  margin-top: -9px;
+  color: white!important;
+  border-top: 2px solid #ff4081;
+  border-bottom: 2px solid #ff4081;
+}
   
   .stile a {
     margin: 15px 0; /* Spazio tra i link */
@@ -267,28 +256,36 @@
   .vertical-divider {
     width: 1px;
     height: 20px;
-    background-color: #00ffff;
+    background-color: #ff4081;
     margin: 0 10px;
-    box-shadow: 0px 0px 1px 1px #e9f189;
+    //box-shadow: 0px 0px 1px 1px #ff4081;
+    margin-top: 15px !important;
+  }
+  
+  .vertical-divider {
+    width: 1px;
+    height: 20px;
+    background-color: #ff4081;
+    margin: 0 10px;
+    //box-shadow: 0px 0px 1px 1px #ff4081;
     margin-top: 15px !important;
   }
   
   .a {
     margin-left: 16px !important;
-    color: rgb(228, 214, 224)!important;
+    color: #ff4081!important;
   }
-
   
   .a:hover {
-    color: #ffffff!important;
+    color: #b1003b!important;
   }
   
   .b {
-    color: rgb(228, 214, 224)!important;
+    color: #ff4081!important;
   }
     
   .b:hover {
-    color: #ffffff!important;
+    color: #b1003b!important;
   }
   
   hr {
@@ -298,3 +295,50 @@
   .forzato {
     color: rgb(255, 255, 255)!important;
   }
+
+
+  
+.stile a {
+  margin: 15px 0; /* Spazio tra i link */
+}
+
+
+.stile2 {
+  display: flex; /* Usa un layout flexbox per posizionare gli elementi sulla stessa riga */
+  align-items: center; /* Centra verticalmente gli elementi all'interno di .stile */
+}
+
+.circle {
+  width: 30px;
+  height: 30px;
+  background-color: #00b3ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  left: 1vh;
+}
+
+.spp {
+  display: flex;
+  flex-direction: row;
+}
+
+.un {
+  top: 0.7vh;
+  position: relative;
+  left: 2vh;
+}
+
+.circle2 {
+  width: 30px;
+  height: 30px;
+  background-color: #00b3ff;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  display: flex; /* Usa un layout flexbox per posizionare gli elementi sulla stessa riga */
+  margin-left: 10px; 
+}

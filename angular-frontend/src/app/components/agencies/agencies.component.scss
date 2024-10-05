@@ -1,0 +1,68 @@
+.cont {
+    margin-top: 6%;
+}
+
+.centro {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: auto; /* Altezza al 100% del viewport height */
+    border-bottom: solid 1px #f2eaec;
+    margin-top: 2%;
+   
+
+
+    .div1 {
+        flex: 1; /* Div1 occupa il 60% dello spazio disponibile */
+        padding: 10px; /* Aggiungi spaziatura interna se necessario */
+        //border-top: solid 1px #ff4081;
+        //border-right: solid 1px #ff4081;
+        align-self: stretch; /* Allinea l'altezza a quella del contenitore */
+        position: relative;
+
+        .dvv{
+          
+            flex-direction: row;
+            display: flex;
+        }
+      }
+    }
+
+    .int1{
+        border: solid 1px #f2eaec;
+        border-radius: 50px 0px 50px 0px;
+        justify-content: center;
+        position: relative;
+        flex-direction: column;
+        width: 20%;
+        display: flex;
+    }
+    
+    .int2{
+       // border: solid 2px rgb(85, 0, 255);
+        flex:1;
+        position: relative;
+    }
+    
+     
+    .immagine {
+        text-align: center;
+      }
+      
+      .immagine img {
+        max-width: 100%; /* Imposta la larghezza massima al 100% del contenitore */
+        height: auto; /* Assicura che l'immagine mantenga il suo rapporto d'aspetto */
+        display: block;
+        margin: 0 auto;
+      }
+      
+
+      .int2-1 {
+        margin-left: 2%;
+      }
+
+      a:hover {
+        border-bottom: solid 2px #ff4081;
+      }
+      

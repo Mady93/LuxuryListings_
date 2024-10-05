@@ -5,7 +5,7 @@ Content-Type: application/json
 {
     "name": "example user",
     "type": "User",
-    "email": "yapi@example.com",
+    "email": "minchia@example.com",
     "password": "1234567890",
     "token": ""
   }
@@ -44,7 +44,12 @@ GET http://127.0.0.1:8080/users/getDeleted?page=0&size=10
 
 ###
 
-GET http://127.0.0.1:8080/users/5/one
+GET http://127.0.0.1:3000/users/1/one
+
+
+
+
+
 ###
 
 PUT http://127.0.0.1:8080/users/update/5

@@ -1,0 +1,392 @@
+<app-header-details></app-header-details>
+
+<div class="top">
+  <a class="a" (click)="ritornoLista()">Lista Annunci</a>
+</div>
+
+<div class="main-container" *ngIf="annuncio">
+
+  <div class="child-div1">
+    <div class="int1">
+
+      <div class="int1-1">
+        <carousel>
+          <slide *ngFor="let image of annuncio.immobile?.immagini; let i = index;">
+            <img class="i1" [src]="toBase64(image?.picByte)" alt="Immagine" width="100%">
+            <div class="carousel-caption">
+              <h4 style="color: #ffffff; font-size: 18px; font-weight: bold;">{{i+1}} foto su
+                {{annuncio.immobile?.immagini.length}}</h4>
+            </div>
+          </slide>
+        </carousel>
+      </div>
+
+      <div class="int1-2">
+        <div class="int1-3" *ngFor="let image of annuncio.immobile?.immagini.slice(0, 3); let i = index;">
+          <img class="i2" [src]="toBase64(image?.picByte)" alt="Immagine" width="65%" style="display: inline-block;">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="child-div2" *ngIf="annuncio">
+    <form class="fm2" [formGroup]="form" novalidate (submit)="onSubmit">
+      <h2 style="color: #ff4081; text-align: center;">Contatta l'inserzionista</h2>
+
+      <mat-form-field>
+        <mat-label>Nome inserzionista</mat-label>
+        <input formControlName="nome" [value]="nome" matInput readonly>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Email inserzionista</mat-label>
+        <input formControlName="email" [value]="email" matInput readonly>
+      </mat-form-field>
+
+      <mat-radio-group formControlName="richiesta" (change)="setType($event)">
+        <mat-radio-button value="Informazioni">Informazioni</mat-radio-button>
+        <mat-radio-button value="Appuntamento">Appuntamento</mat-radio-button>
+        <mat-radio-button value="Altro">Altro</mat-radio-button>
+      </mat-radio-group>
+
+      <mat-form-field *ngIf="type === 'Informazioni' ">
+        <mat-label>Tipo informazione</mat-label>
+        <mat-select formControlName="opzioneInfo">
+          <mat-option value="Planimetria">Planimetria</mat-option>
+          <mat-option value="Posto auto a Rotazione">Posto auto a Rotazione</mat-option>
+          <mat-option value="Coefficiente Energetico">Coefficiente Energetico</mat-option>
+          <mat-option value="Collegamenti Bus/Metro">Collegamenti Bus/Metro</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field *ngIf="type === 'Appuntamento' ">
+        <mat-label>Tipo appuntamento</mat-label>
+        <mat-select formControlName="opzioneAppuntamento">
+          <mat-option value="CallBack Telefonica">CallBack Telefonica</mat-option>
+          <mat-option value="Prima Ispezione Immobile">Prima Ispezione Immobile</mat-option>
+          <mat-option value="Seconda Ispezione Immobile">Seconda Ispezione Immobile</mat-option>
+          <mat-option value="Terza Ispezione Immobile">Terza Ispezione Immobile</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div *ngIf="type" style="margin-top: 1em; text-align: center;">
+
+        <button *ngIf="type === 'Informazioni' && form.get('opzioneInfo').valid" (click)="openModal()"
+          style="background-color: #ff4081; padding: 2px;" mat-raised-button color="warn">RICHIEDI INFORMAZIONI
+        </button>
+
+        <button *ngIf="type === 'Appuntamento' && form.get('opzioneAppuntamento').valid" (click)="openModal2()"
+          style="background-color: #ffffff; color:#ff4081; padding: 2px; border: solid 1px #ff4081;"
+          mat-raised-button>RICHIEDI NUOVA VISITA
+        </button>
+      </div>
+      <!--==>{{form.valid}}-->
+    </form>
+
+
+
+    <ng-template #customDialogTemplate>
+      <div class="mat-dialog-content info-dialog">
+        <form class="fm" [formGroup]="form2" novalidate (submit)="onSubmit2()">
+          <p>Richiesta informazioni</p>
+
+          <mat-form-field>
+            <mat-label>Email mittente</mat-label>
+            <input formControlName="email_mittente" matInput>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Oggetto</mat-label>
+            <input formControlName="descrizione_breve" matInput readonly>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Descrizione</mat-label>
+            <textarea formControlName="descrizione_lunga" matInput></textarea>
+          </mat-form-field>
+
+          <button type="submit"
+            style="background-color: #ffffff; color:#ff4081; padding: 2px; border: solid 1px #ff4081;" mat-raised-button
+            color="warn">INVIA
+          </button>
+          <!--==>{{form2.valid}}-->
+        </form>
+      </div>
+
+    </ng-template>
+
+
+
+    <ng-template #customDialogTemplate2>
+      <div class="mat-dialog-content appointment-dialog">
+        <form class="fm" [formGroup]="form3" novalidate (submit)="onSubmit3()">
+
+          <mat-form-field *ngIf="form.get('opzioneAppuntamento').value !== 'CallBack Telefonica' ">
+            <mat-label>Email mittente</mat-label>
+            <input formControlName="email_mittente" matInput>
+          </mat-form-field>
+
+          <mat-form-field *ngIf="form.get('opzioneAppuntamento').value === 'CallBack Telefonica' ">
+            <mat-label>Telefono mittente</mat-label>
+            <input formControlName="telefono_mittente" matInput>
+          </mat-form-field>
+
+          <mat-form-field>
+            <input matInput [ngxMatDatetimePicker]="picker" placeholder="Choose a date"
+              formControlName="data_ora_appuntamento" [min]="minDate" [max]="maxDate">
+            <mat-datepicker-toggle matSuffix [for]="$any(picker)"></mat-datepicker-toggle>
+            <ngx-mat-datetime-picker #picker [showSpinners]="true" [showSeconds]="false" [stepHour]="1"
+              [stepMinute]="1" [stepSecond]="1" [touchUi]="false" [color]="color" [enableMeridian]="false">
+            </ngx-mat-datetime-picker>
+          </mat-form-field>
+
+          <button type="submit" style="background-color: #ff4081; padding: 2px; color:white" mat-raised-button>
+            INVIA
+          </button>
+          <!--==>{{form3.valid}}-->
+        </form>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
+
+
+<div class="bo" *ngIf="annuncio">
+
+  <div class="child1">
+
+    <h1 class="in-titleBlock__title">
+
+      <span>
+        <button class="mp" id="show-map-button"></button>
+      </span>
+
+      {{annuncio.titolo}}
+
+      <span class="spos">
+        <a id="show-map-link" class="in-titleBlock__link">
+
+          <span class="in-location">
+            {{annuncio?.immobile?.indirizzo.regione}}
+          </span>
+
+          <span class="in-location">
+            {{annuncio?.immobile?.indirizzo.citta}}
+          </span>
+
+          <span class="in-location">
+            {{annuncio?.immobile?.indirizzo.via}}
+          </span>
+
+        </a>
+
+      </span>
+
+    </h1>
+
+    <span style="font-size: 20px; font-weight: bold;">{{ annuncio.immobile?.prezzo | currency:'EUR' }}
+      <span class="vertical-divider"></span>
+      <span>
+        <span style="justify-content: center; font-size: 15px; font-weight:lighter;">
+          <mat-icon md-24>aspect_ratio</mat-icon>
+          {{annuncio.immobile?.superficie}} {{annuncio.immobile?.type_superficie}}
+          <span class="s1">superficie</span>
+          <span class="vertical-divider"></span>
+          <mat-icon>bathroom</mat-icon>
+          {{annuncio.immobile?.num_bagni}}
+          <span class="s2">bagni</span>
+          <span class="vertical-divider"></span>
+          <mat-icon>elevator</mat-icon>
+          {{value_piano}}
+          <span class="s3">piano</span>
+        </span>
+      </span>
+
+      <span>
+
+      </span>
+
+    </span>
+
+
+    <div class="pn">
+
+      <div class="custom-expansion-panel">
+
+        <h2 class="descr" style="color: #ff4081;">Descrizione</h2>
+
+        <div class="header">
+          <hr>
+          <h2 style="color: #514f50;">Opportunità d'investimento a {{annuncio?.immobile?.indirizzo?.citta}},
+            {{annuncio?.immobile?.indirizzo?.regione}}</h2>
+        </div>
+        <div class="content">
+          <span> {{displayedText}}</span>
+        </div>
+        <div class="action">
+          <a class="bx" (click)="toggleExpansion()">
+            {{ isExpanded ? 'Mostra meno' : 'Leggi tutto' }}
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <div class="pn">
+
+      <div class="divider1">
+
+        <div class="custom-expansion-panel">
+          <h2 class="descr" style="color: #ff4081;">Caratteristiche</h2>
+
+          <p>DATA ANNUNCIO</p>
+          <p>CONTRATTO</p>
+          <p>TIPOLOGIA</p>
+          <p>SUPERFICIE</p>
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+            LOCALI</p>
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+            PIANO</p>
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+            TOTALE PIANI EDIFICIO</p>
+          <p>DISPONIBILITA</p>
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+            ALTRE CARATTERISTICHE</p>
+        </div>
+
+
+      </div>
+
+      <div class="divider2">
+        <p>{{ annuncio.inserzione | date: 'dd/MM/yyyy' }}</p>
+        <p>{{ capitalizeFirstLetter(tipoAnnuncio) }}</p>
+        <p>{{ annuncio?.categoria?.type }}</p>
+        <p>{{ annuncio?.immobile?.superficie }} {{ annuncio?.immobile?.type_superficie }}</p>
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+          {{ sum }} ({{camere}} {{ camere === 1 ? 'camera da letto' : 'camere da letto' }}, {{sum2}} altro), {{sum3}}
+          ({{bagni}} {{bagni === 1 ? 'bagno' : 'bagni'}}<span *ngIf="annuncio.immobile?.bagno_disabili">,
+            {{bagno_disabili}} {{bagno_disabili === 1 ? 'bagno disabili' : 'bagni disabili'}}</span>), <span
+            *ngIf="annuncio.immobile?.cucina_abitabile">{{showVariableName}}</span> </p>
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+          {{value_piano}}<span *ngIf="annuncio.immobile?.ascensore">, {{showVariableName2}}</span></p>
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+          {{this.annuncio.immobile?.tot_piani}} piani</p>
+        <p>{{ capitalizeFirstLetter(disponibilitaAnnuncio) }}</p>
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+
+          <span *ngIf="annuncio.immobile?.arredato"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">{{showVariableName3}}</span>
+
+          <span *ngIf="annuncio.immobile?.cucinotto"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName4}}</span>
+
+          <span *ngIf="annuncio.immobile?.cucina_vista"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName5}}</span>
+
+          <span *ngIf="annuncio.immobile?.climatizzazione"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName6}}</span>
+
+          <span *ngIf="annuncio.immobile?.studiolo"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName7}}</span>
+
+          <span *ngIf="annuncio.immobile?.ripostiglio"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName8}}</span>
+
+          <span *ngIf="annuncio.immobile?.cantina"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName9}}</span>
+
+          <span *ngIf="annuncio.immobile?.garage"
+            style="background-color: rgb(245, 238, 238); border-radius: 10px 0px 10px 0px; margin-left: 5px;">
+            {{showVariableName10}}</span>
+
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="pn">
+      <div class="divider1">
+        <div class="custom-expansion-panel">
+          <h2 class="descr" style="color: #ff4081;">Costi</h2>
+
+          <p>PREZZO</p>
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+            SPESE CONDOMINIO</p>
+          <p>CAUZIONE</p>
+        </div>
+      </div>
+
+      <div class="divider3">
+        <p>{{ annuncio.immobile.prezzo | currency:'EUR' }}</p>
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+          {{ annuncio.immobile.spese_condominio | currency:'EUR' }}/mese</p>
+        <p>{{ annuncio.cauzione === 0 ? 'Non indicata' : (annuncio.cauzione | currency:'EUR') }}</p>
+      </div>
+
+    </div>
+
+
+
+    <div class="pn">
+      <div class="divider1">
+        <div class="custom-expansion-panel">
+          <h2 class="descr" style="color: #ff4081;">Efficienza energetica</h2>
+
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+            ANNO DI COSTRUZIONE</p>
+          <p
+            *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'  && this.annuncio.categoria.type !== 'Magazzino'">
+            RISCALDAMENTO</p>
+        </div>
+      </div>
+
+      <div class="divider4">
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'">
+          {{ annuncio.immobile.anno_costruzione }}</p>
+        <p
+          *ngIf="this.annuncio.categoria.type !== 'Terreno agricolo' && this.annuncio.categoria.type !== 'Terreno edificabile'  && this.annuncio.categoria.type !== 'Magazzino'">
+          {{ annuncio.immobile.riscaldamento}}</p>
+      </div>
+
+    </div>
+
+    <div class="pn2">
+      <div cclass="divider5">
+        <div class="custom-expansion-panel" id="map-container">
+          <h2 class="descr" style="color: #ff4081;">Mappa</h2>
+
+          <app-map-render [lat]=annuncio.immobile.indirizzo?.latitudine
+            [lon]=this.annuncio.immobile.indirizzo?.longitudine [zoom]="15"></app-map-render>
+
+        </div>
+
+      </div>
+    </div>
+
+
+  </div>
+</div>

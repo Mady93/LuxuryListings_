@@ -82,7 +82,12 @@ const accessTable = [
     { path: /^\/addresses\/update\/\d+$/, groups: ["Admin", "User"] },
     { path: /^\/addresses\/\d+\/delete$/, groups: ["Admin", "User"] },
     { path: /^\/addresses\/deleteAll$/, groups: ["Admin", "User"] },
+    { path: /^\/addresses\/autocompleteCityName\/\cityName+$/, groups: ["*","Admin", "User"] },
+    { path: /^\/addresses\/localizeAddress$/, groups: ["*","Admin", "User"] },
+    { path: /^\/addresses\/getMapByCoordinates$/, groups: ["*","Admin", "User"] },
+ 
 
+  
     // Routes immobile
     { path: /^\/properties\/count$/, groups: ["Admin", "User"] },
     { path: /^\/properties\/get(\?.*)?$/, groups: ["Admin", "User"] },
@@ -109,11 +114,11 @@ const accessTable = [
     // Routes categoria
     { path: /^\/categories\/count$/, groups: ["Admin", "User"] },
     { path: /^\/categories\/get(\?.*)?$/, groups: ["Admin", "User"] },
-    { path: /^\/categories\/getList(\?.*)?$/, groups: ["Admin", "User"] },
+    { path: /^\/categories\/getList(\?.*)?$/, groups: ["Admin", "User", "*"] },
     { path: /^\/categories\/countDeleted$/, groups: ["Admin"] },
     { path: /^\/categories\/getDeleted(\?.*)?$/, groups: ["Admin"] },
     { path: /^\/categories\/add$/, groups: ["Admin", "User"] },
-    { path: /^\/categories\/\d+\/one$/, groups: ["Admin", "User"] },
+    { path: /^\/categories\/\d+\/one$/, groups: ["Admin", "User", "*"] },
     { path: /^\/categories\/update\/\d+$/, groups: ["Admin", "User"] },
     { path: /^\/categories\/\d+\/delete$/, groups: ["Admin", "User"] },
     { path: /^\/categories\/deleteAll$/, groups: ["Admin", "User"] },
@@ -125,11 +130,23 @@ const accessTable = [
     { path: /^\/advertisements\/getDeleted(\?.*)?$/, groups: ["Admin"] },
     { path: /^\/advertisements\/upload$/, groups: ["Admin",] },
     { path: /^\/advertisements\/add\/\d+\/\d+\/\d+$/, groups: ["Admin", "User"] },
-    { path: /^\/advertisements\/\d+\/one$/, groups: ["Admin", "User"] },
+    { path: /^\/advertisements\/\d+\/one$/, groups: ["Admin", "User", "*"] },
     { path: /^\/advertisements\/update\/\d+$/, groups: ["Admin"] },
     { path: /^\/advertisements\/\d+\/delete$/, groups: ["Admin"] },
     { path: /^\/advertisements\/deleteAll$/, groups: ["Admin", ] },
-    { path: /^\/advertisements\/getByIndirizzo\/\d+$/, groups: ["Admin", "User"] },
+    { path:  /^\/advertisements\/getAnnunciByIndirizzo\/\d+$/, groups: ["Admin", "User"] },
+    { path:  /^\/advertisements\/getAnnunciBytipo\/\d+$/, groups: ["Admin", "User"] },
+    { path:  /^\/advertisements\/getAnnunciByUserId(\?.*)?$/, groups: ["Admin", "User"] },
+
+    //Routes attivita
+    { path: /^\/activities\/getActivitiesActiveByPageAndSize(\?.*)?$/, groups: ["Admin", "User"] },
+    { path: /^\/activities\/getActivitiesDeletedByPageAndSize(\?.*)?$/, groups: ["Admin"] },
+    { path: /^\/activities\/add\/\d+\/\d+$/, groups: ["Admin", "User", "*"] },
+    { path: /^\/activities\/\d+\/one$/, groups: ["Admin", "User", "*"] },
+    { path: /^\/activities\/update\/\d+$/, groups: ["Admin", "User", "*"] },
+    { path: /^\/activities\/\d+\/delete$/, groups: ["Admin", "User", "*"] },
+    { path: /^\/activities\/deleteAll$/, groups: ["Admin", ] },
+    { path: /^\/activities\/getList\/\d+$/, groups: ["Admin", "User", "*"] }
 ];
 
 function getPermissionByPath(path) {
@@ -315,17 +332,8 @@ function handleToken(token) {
 }
 
 
-function isUidCoherent(url, uid) {
-    let ret = true;
-    let x = url.match(/orders\/(\d+)/);
 
-    if (x && x[1]) {
-        let qpuid = x[1];
-        ret = (qpuid == uid);
-    }
 
-    return ret;
-}
 
 
 function checkToken(req, res, next) {
@@ -356,7 +364,7 @@ function checkToken(req, res, next) {
         uid = res0.uid;
         role = res0.role;
 
-        /* se ho un uid, estratto dal token e' sicuramente valido lo passo al backend per ulteriori controlli*/
+        /* se ho un uid, estratto dal token e' sicuramente valido lo passo al backend per ulteriori controlli */
         if (uid) {
             const url = new URL(req.protocol+"://"+req.host+path);
             url.searchParams.append('vuid', uid);

@@ -50,18 +50,15 @@ public class User {
 	private Long id;
 
 	@NotNull(message = "Name cannot be null")
-	@NotBlank(message = "Name must not be blank")
 	@Column(name = "name")
 	@Pattern(regexp = "^[A-Za-zà-ù][A-Za-zà-ù.\\s]*$", message = "Invalid name format")
 	private String name;
 	
 	@NotNull(message = "Type cannot be null")
-	@NotBlank(message = "Type must not be blank")
 	@Pattern(regexp = "^(Admin|User)$", message = "Role must be one of: Admin, User")
 	@Column(name = "type")
 	private String type;
 
-	@NotBlank(message = "Email must not be blank")
 	@NotNull(message = "Email cannot be null")
 	@Pattern(regexp = "[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\." + "[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@"
 			+ "(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z0-9]"
@@ -69,7 +66,6 @@ public class User {
 	@Column(name = "email", unique = true)
 	private String email;
 
-	@NotBlank(message = "Password must not be blank")
 	@NotNull(message = "Password cannot be null")
 	@Pattern(regexp = "^.{8,}$", message = "Password must be at least 8 characters long")
 	@Column(name = "password")

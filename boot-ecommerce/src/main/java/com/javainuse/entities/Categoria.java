@@ -30,6 +30,7 @@ import lombok.ToString;
 
 @NamedQuery(name = "Categoria.existsByTypeActive", query = "SELECT CASE WHEN COUNT(c) > 0 THEN true ELSE false END FROM Categoria c WHERE c.type = :type AND c.isActive = true")
 @NamedQuery(name = "Categoria.findByType", query = "SELECT c FROM Categoria c WHERE c.type = :type AND c.isActive is true")
+@NamedQuery(name = "Categoria.findIdByType", query = "SELECT c FROM Categoria c WHERE c.type = :c AND c.isActive is true")
 @NamedQuery(name = "Categoria.findByNotDeleted", query = "SELECT c FROM Categoria c WHERE c.isActive is true")
 @NamedQuery(name = "Categoria.countByNotDeleted", query = "SELECT count(c) FROM Categoria c WHERE c.isActive is true")
 @NamedQuery(name = "Categoria.findByIdByNotDeleted", query = "SELECT c FROM Categoria c WHERE c.id = :categoriaId AND c.isActive is true")

@@ -22,5 +22,7 @@ public interface AnnuncioRepository extends JpaRepository<Annuncio, Long>{
     Optional<Annuncio> findByIdByNotDeleted(Long annuncioId);
 
     List<Annuncio> findByNotDeletedList();
+    
+    List<Annuncio> findByCreato_da(Long userId);
 
 }

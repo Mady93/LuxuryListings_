@@ -24,28 +24,26 @@
 
      
       <li class="nav-item active">
-        <a class="nav-link" routerLink="/customer-list"><fa-icon [icon]="iconaEmployee"></fa-icon>Agenzie</a>
+        <a class="nav-link" routerLink="/agencies"><fa-icon [icon]="iconaEmployee"></fa-icon>Agenzie</a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Prezzi immobili</a>
+        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaPrezzi"></fa-icon>Prezzi immobili</a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Vendi casa</a>
+        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaVendi"></fa-icon>Vendi casa</a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Valuta casa</a>
+        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaValuta"></fa-icon>Valuta casa</a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaInsert"></fa-icon>Mutui</a>
+        <a class="nav-link" routerLink="/create"><fa-icon [icon]="iconaMutui"></fa-icon>Mutui</a>
       </li>
 
       
-
-
 
 
 
@@ -62,31 +60,43 @@
   </div>
   
   
-  <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }">
+  <div class="collapse navbar-collapse" [ngClass]="{ 'show': isToggleOpen }" [ngStyle]="auth.role == '' ? {'margin-top': '0%'} : {'margin-top': '1%'}">
     <ul class="navbar-nav flex-column flex-sm-row">
       <li class="nav-item sposta">
         <button  routerLink="/pubblica-annuncio" class="btn btn-outline-success">PUBBLICA ANNUNCI</button> 
       </li>
 
-      <li class="nav-item sposta">
-        <a class="nav-link" routerLink="/login"><fa-icon [icon]="iconaInsert"></fa-icon>Accedi</a>
+      <li *ngIf="auth.role == ''" class="nav-item sposta">
+        <a class="nav-link" routerLink="/login"><fa-icon [icon]="iconaLogin"></fa-icon>Accedi</a>
       </li>
 
      
       
 
 
-      <li class="nav-item sposta">
+
+
+
+
+
+
+
+
+
+      <li class="nav-item">
 
         <a link class="nav-link dropdown-toggle" type="button" (click)="isDropdownOpen = !isDropdownOpen">
-          <fa-icon class="forzato" [icon]="collapse" style="font-size: 25px;"></fa-icon>
+          <fa-icon *ngIf="auth.role == ''" class="forzato" [icon]="collapse" style="font-size: 25px;"></fa-icon>
+             <span *ngIf="['Admin','User'].includes(auth.role)" class="circle2">
+              <span style="color: white;">{{firstNameInitial | uppercase}}{{lastNameInitial | uppercase}}</span> 
+             </span> 
         </a>
 
 
 
         <ul [ngClass]="{'dropdown-menu': true, 'show': isDropdownOpen}">
 
-          <li>
+          <li *ngIf="auth.role == ''">
             <div class="stile">
               <a class="a" [routerLink]="['/login']">Accedi</a>
               <div class="vertical-divider"></div> <!-- Aggiunto il div per la divisione verticale -->
@@ -94,9 +104,22 @@
             </div>
           </li>
 
-          <li>
-            <a class="dropdown-item" [routerLink]="['/search-age']" (click)="isDropdownOpen = false">Messaggi</a>
+          <li *ngIf="['Admin','User'].includes(auth.role)">
+            <div class="stile2">
+              <span class="spp">
+               <span class="circle">
+                <span style="color: white;">{{firstNameInitial | uppercase}}{{lastNameInitial | uppercase}}</span> 
+               </span> 
+             <span style="color: #ff4081;" class="un">{{userName}}</span> 
+             </span>
+            </div>
           </li>
+
+          <hr>
+
+         <!-- <li>
+            <a class="dropdown-item" [routerLink]="['/search-age']" (click)="isDropdownOpen = false">Messaggi</a>
+          </li>-->
 
           <li>
             <a class="dropdown-item" [routerLink]="['/search-active']" (click)="isDropdownOpen = false">Annunci salvati</a>
@@ -127,6 +150,53 @@
           <li>
             <a class="dropdown-item" [routerLink]="['/pubblica-annuncio']" (click)="isDropdownOpen = false">Pubblica annuncio</a>
           </li>
+
+
+
+
+
+
+          <hr *ngIf="['Admin','User'].includes(auth.role)"> 
+
+
+          <li *ngIf="['Admin','User'].includes(auth.role)">
+            <a class="dropdown-item dropdown-toggle" type="button" (click)="isInnerDropdownOpen = !isInnerDropdownOpen">
+              I miei annunci
+            </a>
+            <ul [ngClass]="{'dropdown-menu': true, 'show': isInnerDropdownOpen}">
+              <!-- Opzioni della dropdown interna -->
+              <li>
+                <a class="dropdown-item" [routerLink]="['/myAdvertisements']" (click)="isInnerDropdownOpen = false">Lista</a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" [routerLink]="['/myAppointments']" (click)="isInnerDropdownOpen = false">Appuntamenti</a>
+              </li>
+              
+            </ul>
+          </li>
+
+
+
+          <hr *ngIf="['Admin','User'].includes(auth.role)">
+
+          <li *ngIf="['Admin','User'].includes(auth.role)">
+            <a class="dropdown-item" style="color: #ff4081;" (click)="auth.logout()" routerLink="{{currentRoute}}"><fa-icon [icon]="iconaProfiles"></fa-icon>Logout</a>
+          </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         </ul>
 

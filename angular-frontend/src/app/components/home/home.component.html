@@ -29,28 +29,21 @@
 
 
 <div class="contenuto">
-
   <div class="dvs1" style="width: 50%; height: 40px;">
     <form novalidate [formGroup]="form">
-      <!--<select formControlName="selectedCategory" ([ngModel])="v.value" class="form-select form-select-sm" aria-label=".form-select-sm example">
-        <option #v *ngFor="let cat of categories" [value]="cat.type">{{cat.type}}</option>
-    </select>-->
-
-
-
-    <mat-select formControlName="selectedCategory" class="s1" placeholder="{{categoriaPredefinita}}">
-      <mat-option  *ngFor="let cat of categories" [value]='cat.type'>{{cat.type}}</mat-option>
-    </mat-select>
-
-
-  </form>
+      <mat-select formControlName="selectedCategory" class="s1 custom-select" placeholder="{{categoriaPredefinita}}">
+        <mat-option *ngFor="let cat of categories" [value]="cat.type">{{cat.type}}</mat-option>
+      </mat-select>
+    </form>
   </div>
 
   <div class="vertical-divider"></div>
 
   <div class="dvs2" style="width: 100%; height: 40px;">
-      <input [(ngModel)]="searchString" type="search" placeholder="Inserisci provincia, regione o citta" style=" outline: none;">
-      <button style="background-color:  #ff4081;" class="btn bt text-right" (click)="cerca()">Search </button>
+    <form novalidate [formGroup]="form">
+      <input formControlName="stringa" [(ngModel)]="stringa" type="search" placeholder="Inserisci provincia, regione o citta" style="outline: none;">
+      <button style="background-color:  #ff4081;" class="btn bt text-right" (click)="cerca()">Search</button>
+    </form>
   </div>
-
 </div>
+

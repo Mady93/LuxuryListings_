@@ -108,7 +108,7 @@ public class Immobile {
 	private int tot_piani;
 
 	@Column(name = "anno_costruzione")
-	private int anno_costruzione;
+	private String anno_costruzione;
 
 	@Column(name = "num_vani")
 	private int num_vani;
@@ -293,7 +293,7 @@ public class Immobile {
 			NumPianoImmob num_piano, 
 			boolean ascensore, 
 			int tot_piani, 
-			int anno_costruzione, 
+			String anno_costruzione, 
 			int num_vani, 
 			ArredatoImmob arredato,
 			double spese_condominio, 

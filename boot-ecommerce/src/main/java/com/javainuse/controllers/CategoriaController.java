@@ -114,9 +114,12 @@ public class CategoriaController {
              throws MethodArgumentNotValidException, IllegalArgumentException, DataIntegrityViolationException {
                   
              categoria.setActive(true);
-             categoriaRepository.save(categoria);
-             String message = "Category created successfully";
-             return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+             Categoria savedCategoria = categoriaRepository.save(categoria);
+
+             //String message = "Category created successfully";
+             //return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+
+			 return ResponseEntity.status(HttpStatus.CREATED).body(savedCategoria);
      
          } 
      
@@ -132,6 +135,23 @@ public class CategoriaController {
 						+ id + " was not found in the database"));
 		return ResponseEntity.ok().body(categoria);
 	}
+
+	
+
+	
+	@Transactional(readOnly = true)
+	@GetMapping(path = "/oneByType")
+	public ResponseEntity<Categoria> getCategoryByTipo(@RequestParam("cat") String cat)
+			throws ResourceNotFoundException, IllegalArgumentException {
+				String c = cat.replace('_', ' ');		
+
+		Optional<Categoria> optional = categoriaRepository. findIdByType(c);
+		Categoria categoria = optional.orElseThrow(
+				() -> new ResourceNotFoundException("Unable to retrieve the resource. The category resource with type: "
+						+cat+ " was not found in the database"));
+		return ResponseEntity.ok().body(categoria);
+	}
+
 
 	
     @Transactional

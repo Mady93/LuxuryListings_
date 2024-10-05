@@ -141,10 +141,11 @@ public class ImmobileController {
 
         immobile.setActive(true);
         immobile.setIndirizzo(indirizzo);
-        immobileRepository.save(immobile);
+       Immobile savedImmobile = immobileRepository.save(immobile);
 
-        String message = "Property created successfully";
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+        //String message = "Property created successfully";
+        //return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse(HttpStatus.CREATED.value(), message));
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedImmobile);
 
     }
 

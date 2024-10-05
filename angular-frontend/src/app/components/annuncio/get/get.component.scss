@@ -1,36 +1,35 @@
 .sposta {
     display: flex;
-   flex-direction: row;
     justify-content: space-between;
-    //border: solid 2px blueviolet;
-    margin-top: 50px;
-    flex-direction: row;
+    margin-top: 100px;
+    position: relative;
 
     .buttons {
         display: flex;
-        //flex-direction: column;
+        left: calc(100% - 85%);
+        position: relative;
 
         .b1{
             margin-left: 10px;
-            margin-top: 27px;;
+            margin-top: 10px;
         }
 
         .b2{
-            margin-top: 27px;;
+            margin-top: 10px;;
         }
       }
       
       .selects {
         display: flex;
-    
-        //flex-direction: column;
+     }
+      
       }
     
-      .s1 {
+     /* .s1 {
         padding: 35px;
-      }
+      }*/
 
-  }
+ 
 
 
 
@@ -46,13 +45,15 @@
 
 
     .div1 {
-        flex: 6; /* Div1 occupa il 60% dello spazio disponibile */
+        flex: 6.5; /* Div1 occupa il 60% dello spazio disponibile */
         padding: 10px; /* Aggiungi spaziatura interna se necessario */
         border-top: solid 1px #ff4081;
-        border-right: solid 1px #ff4081;
+        //border-right: solid 1px #ff4081;
         align-self: stretch; /* Allinea l'altezza a quella del contenitore */
+        position: relative;
 
         .dvv{
+          
             flex-direction: row;
             display: flex;
         }
@@ -69,10 +70,12 @@
 
       
       .div2 {
-        flex: 4; /* Div2 occupa il 40% dello spazio disponibile */
+        flex: 3.5; /* Div2 occupa il 40% dello spazio disponibile */
         padding: 10px; /* Aggiungi spaziatura interna se necessario */
         border-top: solid 1px #ff4081;
         align-self: stretch; /* Allinea l'altezza a quella del contenitore */
+        justify-content: center; /* Allinea orizzontalmente al centro */
+        align-items: center; /* Allinea verticalmente al centro */
       }
 
   }
@@ -80,14 +83,15 @@
 
 
   .int1{
-    border: solid 2px red;
+    //border: solid 2px red;
     flex:4;
 }
 
 .int2{
-    border: solid 2px rgb(85, 0, 255);
+    //border: solid 2px rgb(85, 0, 255);
     flex:6;
     padding: 20px;
+    position: relative;
 }
 
  
@@ -110,6 +114,7 @@
   .mio-contenitore {
   display: flex;
   margin-left: 5px;
+  margin-top: 15px;
   
 }
 
@@ -127,5 +132,69 @@
     width: auto !important;
   }
 
+
+  .dvo{
+    display: contents;
+  }
+
  
 
+  .o {
+    width: 33.3%;
+    margin-top: calc(100% - 99%);
+    padding: calc(100% - 99.7%);
+  }
+
+  .carousel-caption {
+    position: absolute;
+    right: -50%;
+    bottom: -1.75rem;
+    left: 15%;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    color: #fff;
+    text-align: center;
+  }
+
+  
+  .a {
+    text-decoration: none; /* Rimuove la sottolineatura dei link */
+    border: none; /* Rimuove il bordo */
+    color: #ff4081;
+    font-size: 17px;
+    font-weight: bold;
+  }
+  
+  .a:hover {
+    border-bottom: 2px solid #ff4081;
+    transition: border-color 0.3s ease; 
+  }
+
+  
+
+  app-map-render {
+    display: flex; /* Imposta il div come un container flex */
+}
+
+
+.mat-mdc-option {
+  color: #ff4081!important;
+  
+}
+
+
+
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+mat-select{
+  border-radius: 10px 0px 10px 0px !important;
+  text-align: center;
+  height: 0;
+}

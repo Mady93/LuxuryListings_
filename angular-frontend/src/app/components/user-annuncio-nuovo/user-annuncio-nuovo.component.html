@@ -1,6 +1,6 @@
 <app-header-nuovo-annuncio></app-header-nuovo-annuncio>
 
-<div class="content">
+<div class="content" *ngIf="isVisiblePrivato">
 
     <div class="content1">
 
@@ -97,9 +97,55 @@
 
         </div>
 
-
     </div>
 
-
-
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div *ngIf="isVisibleAgenzia" style="margin-top: 120px; display: flex; color: #ff4081; position: relative; left: calc(100% - 70%);">
+    <div>
+  
+      <h1 style="font-size: 30px; text-align: center;">Indica la tipologia</h1>
+  
+      <div style="display: flex; flex-direction: row;">
+        <button style="background-color: white; color: #ff4081; padding: 5px; margin-right: 5px;" (click)="onButtonClick('Appartamento')" mat-raised-button>APPARTAMENTO</button>
+  
+        <button style="background-color: white; color: #ff4081; padding: 5px; margin-right: 5px;" (click)="onButtonClick('Attico mansarda')" mat-raised-button>ATTICO / MANSARDA</button>
+  
+        <button style="background-color: white; color: #ff4081; padding: 5px; margin-right: 5px;" (click)="onButtonClick('Casa indipendente')" mat-raised-button>CASA INDIPENDENTE</button>
+  
+        <button style="background-color: white; color: #ff4081; padding: 5px; margin-right: 5px;" (click)="onButtonClick('Villa Viletta')" mat-raised-button>VILLA / VILETTA</button>
+      </div>
+
+     <div style="display: flex; flex-direction: row; margin-top: 5%; left: calc(100% - 70%); position: relative;">
+        <form novalidate [formGroup]="form3">
+            <mat-radio-group formControlName="selectedTypeAgenzia">
+
+                <mat-radio-button style="color: #ff4081;" value="AFFITTO"><span style="color: #ff4081;">Affitto</span></mat-radio-button>
+                <mat-radio-button style="color: #ff4081;" value="VENDITA"><span style="color: #ff4081;">Vendita</span></mat-radio-button>
+             <!--<mat-radio-button style="color: #ff4081;" value="ASTA"><span style="color: #ff4081;">Asta</span></mat-radio-button>-->   
+               
+            </mat-radio-group>
+    
+            <button [hidden]="!form3.get('selectedTypeAgenzia').valid" style="width: 75%;" (click)="vai()"
+                mat-raised-button [routerLink]="['/*']" color="accent">PROSEGUI</button>
+        </form>
+
+        
+        
+     </div>
+  
+    </div>
+
+    
+  </div>

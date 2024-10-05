@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth-guard/auth.service';
 
 @Component({
@@ -11,7 +11,8 @@ import { AuthService } from 'src/app/services/auth-guard/auth.service';
 })
 export class RegistrazioneLoginComponent implements OnInit {
 
- 
+  currentRoute: any;
+
   form: FormGroup;
 
   msg: string[];
@@ -25,7 +26,7 @@ export class RegistrazioneLoginComponent implements OnInit {
 
   showPassword: boolean[] = [false, false];
 
-  constructor(private formBuilder: FormBuilder, private router: Router, private auth: AuthService) { }
+  constructor(private formBuilder: FormBuilder, private router: Router, private auth: AuthService,private route: ActivatedRoute) { }
 
   // ngOnInit(): Questo metodo viene chiamato durante l'inizializzazione del componente. Si occupa di inizializzare il formulario e le sue validazioni in base al tipo di operazione (registrazione o login).
   ngOnInit() {
@@ -64,6 +65,14 @@ export class RegistrazioneLoginComponent implements OnInit {
         this.validatePasswordConfirmation.bind(this)
       ]);
     }
+
+    
+const p = this.auth.getParam();
+if (p) {
+  this.currentRoute = p.currentRoute;
+  // Ora hai i valori dei query parameters
+  console.log('Url precedente a /login-register:', this.currentRoute);
+}
 
   }
 
@@ -128,12 +137,14 @@ export class RegistrazioneLoginComponent implements OnInit {
 // Nel caso dell'accesso, gestisce la visualizzazione dei messaggi di errore per l'email e la password, se presenti.
 // Nel caso della registrazione, gestisce la visualizzazione dei messaggi di errore per il nome, l'email e la password, se presenti.
   action() {
-debugger;
+//debugger;
     let name = this.form.controls['name'].value;
     let email = this.form.controls['email'].value;
     let password = this.form.controls['password'].value;
 
     if (this.isLogin) {
+
+     
 
       this.auth.login(email, password).subscribe({
         next: (res: any) => {
@@ -142,7 +153,10 @@ debugger;
 
           setTimeout(() => {
             this.ok = '';
-            this.router.navigate(["/shop"]);
+            //this.router.navigate(["/home"]);
+            this.router.navigate([this.currentRoute]);
+            
+          
           }, 2000);
 
         },
